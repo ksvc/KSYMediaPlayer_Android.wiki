@@ -7,3 +7,6 @@ player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT);
 // 裁剪模式
 player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
 ```
+调用时机：    
+1. onPrepared回调时   
+2. 屏幕旋转时
