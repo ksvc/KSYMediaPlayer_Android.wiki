@@ -11,7 +11,8 @@
 {project_path}/libs/arm64-v8a/libksyplayer.so
 {project_path}/libs/x86/libksyplayer.so
 ```
-> armv7a的库可在arm64平台上运行，用户可自行选择是否使用arm64的库
+> armv7a的库可在arm64的架构下运行，用户可考虑只使用armv7a的库，且能减小APK的大小   
+> 如若只使用armv7a的库，则不能有文件夹:arm64-v8a
 
 #### 配置gradle(可选)
 此节内容适合使用`Android Studio`作为开发环境的用户。
