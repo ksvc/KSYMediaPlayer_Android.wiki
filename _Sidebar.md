@@ -7,4 +7,7 @@
 ## 特色功能说明
 * [[重连|reconnectAndRestart]]
 * [[最大缓存时长|bufferTimeMax]]
+* [[视频拉伸|scaleVideo]]
+* [[硬解|hardwareDecode]]
+* [[超时阈值|timeout]]
 * [[原始视频数据|rawVideoData]]
