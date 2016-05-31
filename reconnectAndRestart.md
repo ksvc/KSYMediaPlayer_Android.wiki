@@ -1,11 +1,12 @@
-##### 使用场景
+#### 使用场景
 1. onError或者onCompletion回调
 2. 播放一个新视频
 
-##### 方法
+#### 方法
 可根据实际情况选择使用以下方法
 
-1.重置播放器(重连)
+1.[使用reload](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/reload)   
+2.重置播放器(重连)
 ```
 SurfaceHolder mSurfaceHolder; // 在SurfaceChanged时保存SurfaceHolder
 
@@ -18,7 +19,7 @@ ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重�
 ksyMediaPlayer.start()
 ```
 
-2.释放并重新创建播放器
+3.释放并重新创建播放器
 ```
 // 释放播放器
 ksyMediaPlayer.release();
