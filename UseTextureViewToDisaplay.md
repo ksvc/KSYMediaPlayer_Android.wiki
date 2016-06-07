@@ -1,4 +1,4 @@
-### TextureView解决硬解黑屏或花屏问题
+### TextureView解决硬解花屏问题
 
 ### 问题
 前后台切换时SurfaceView的Surface会被销毁和重新创建，因此必须销毁和重新创建硬件解码器，这样有可能出现花屏或黑屏的问题。
@@ -32,6 +32,8 @@ public void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int h
 }
     
 public boolean onSurfaceTextureDestroyed(SurfaceTexture surface) {
+    //返回false表示需要手动释放SurfaceTexture，见onDestroy()
+    //返回true表示onSurfaceTextureDestroyed后系统会自动回收SurfaceTexture，但是要保证播放已经结束不需要再使用SurfaceTexture。
     return  false;
 }
 
@@ -61,7 +63,19 @@ public void reinitTextureView(TextureView view) {
     }
 }
 ```
-前后台切换过程中，SurfaceTexture一直存在，而播放器使用SurfaceTexture作为硬解输出渲染对象，故不需要销毁和重新创建硬件解码器
+释放备份的surfaceTexture
+```java
+protected void onDestroy(){
+    super.onDestroy();
+    //onSurfaceTextureDestroyed return false需要手动释放surfaceTexture
+    if(mSurfaceTexture != null){
+        mSurfaceTexture.release();
+    }
+    mVideoTextureView = null;
+    mSurfaceTexture = null;
+}
+```
+因为设置给播放器是用SurfaceTexture创建的surface，所以在切换前后台过程中SurfaceTexture是一直存在的，故不需要销毁和重新创建解码器。   
    
 详细代码请见demo的PlayerUseTextureView.java
    
