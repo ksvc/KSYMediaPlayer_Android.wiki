@@ -19,7 +19,7 @@ ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重�
 ksyMediaPlayer.start()
 ```
 
-3.释放并重新创建播放器
+3.播放新的视频
 ```
 // 释放播放器
 ksyMediaPlayer.release();
