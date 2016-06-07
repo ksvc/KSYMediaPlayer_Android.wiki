@@ -4,10 +4,9 @@
 前后台切换时SurfaceView的Surface会被销毁和重新创建，因此必须销毁和重新创建硬件解码器，这样有可能出现花屏或黑屏的问题。
 
 ### 解决方案
-使用TextureView代替surfaceView。
-在使用时需要注意一下几点：   
-1.Android 4.0(API Level 14)及以上版本；   
-2.AndroidManifest.xml中需将android:hardwareAccelerated设置为true；
+使用TextureView代替SurfaceView，但有如下要求：  
+1. 系统版本要求Android 4.0(API Level 14)及以上   
+2. 需将AndroidManifest.xml中的`android:hardwareAccelerated`设置为true
 
 ### TextureView使用
 备份SurfaceTexture，以备从后台切回时使用
