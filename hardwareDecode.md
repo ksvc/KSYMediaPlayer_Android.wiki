@@ -23,3 +23,5 @@ ksyMediaPlayer.setCodecFlag(KSYMediaPlayer.KSY_USE_MEDIACODEC_ALL);
 
 ksyMediaPlayer.prepareAsync();
 ```
+###硬解前后台切换花屏
+解决方法[UseTextureViewToDisplay](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/UseTextureViewToDisaplay)
