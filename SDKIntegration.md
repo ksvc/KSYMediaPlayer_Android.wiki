@@ -22,6 +22,7 @@ dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile fileTree(include: '*/so', dir: 'libs/armeabi-v7a')
     compile fileTree(include: '*/so', dir: 'libs/arm64-v8a')
+    compile fileTree(include: '*/so', dir: 'libs/x86')
 }
 ```
 
