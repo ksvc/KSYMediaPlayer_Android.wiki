@@ -75,7 +75,6 @@ protected void onDestroy(){
     mSurfaceTexture = null;
 }
 ```
-因为设置给播放器是用SurfaceTexture创建的surface，所以在切换前后台过程中SurfaceTexture是一直存在的，故不需要销毁和重新创建解码器。   
-   
+在前后台切换的过程中，SurfaceTexture并未被`系统`销毁，播放器用其作硬解码的视频渲染，故不需要销毁和重新创建硬件解码器   
 详细代码请见demo的PlayerUseTextureView.java
    
