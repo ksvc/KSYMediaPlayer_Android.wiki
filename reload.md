@@ -25,4 +25,14 @@ ksyMediaPlayer.reload(mVideoUrl1, false);
 
 // 播放新的视频
 ksyMediaPlayer.reload(mVideoUrl2, true);
+
+// reload成功后会有消息回调
+public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoListener() {
+    @Override
+    public boolean onInfo(IMediaPlayer iMediaPlayer, int info, int extra) {
+        if(info == IMediaPlayer.MEDIA_INFO_RELOADED)
+            Log.d(TAG, "Succeed to reload video.");
+        return false;
+    }
+};
 ```
