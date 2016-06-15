@@ -31,9 +31,10 @@ public void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int h
 }
     
 public boolean onSurfaceTextureDestroyed(SurfaceTexture surface) {
-    //返回false表示需要手动释放SurfaceTexture，见onDestroy()
+    //返回false表示需要手动释放SurfaceTexture，需要在播放结束后调用mSurfaceTexture.release()手动释放。
     //返回true表示onSurfaceTextureDestroyed后系统会自动回收SurfaceTexture，但是要保证播放已经结束不需要再使用SurfaceTexture。
-    return  false;
+    //我们这里采用自动回收SurfaceTexture的方式，播放结束将mSurfaceTexture设置为null，触发自动回收。
+    return (mSurfaceTexture == null);
 }
 
 public void onSurfaceTextureUpdated(SurfaceTexture surface) {
@@ -64,14 +65,13 @@ public void reinitTextureView(TextureView view) {
 ```
 释放备份的surfaceTexture
 ```java
-protected void onDestroy(){
-    super.onDestroy();
-    //onSurfaceTextureDestroyed return false需要手动释放surfaceTexture
-    if(mSurfaceTexture != null){
-        mSurfaceTexture.release();
-    }
-    mVideoTextureView = null;
+private void videoPlayEnd() {
+
+    ......
+    mHandler = null;
+    //播放退出调用videoPlayEnd，在此处将mSurfaceTexture设置为null,使onSurfaceTextureDestroyed返回true，系统自动回收mSurfaceTexture资源
     mSurfaceTexture = null;
+    finish();
 }
 ```
 在前后台切换的过程中，SurfaceTexture并未被`系统`销毁，播放器用其作硬解码的视频渲染，故不需要销毁和重新创建硬件解码器   
