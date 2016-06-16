@@ -9,7 +9,8 @@
 2. 需将AndroidManifest.xml中的`android:hardwareAccelerated`设置为true
 
 ### TextureView使用
-备份SurfaceTexture，以备从后台切回时使用
+备份SurfaceTexture，以备从后台切回时使用   
+关于[onSurfaceTextureDestroyed返回值的含义](https://developer.android.com/reference/android/view/TextureView.SurfaceTextureListener.html#onSurfaceTextureDestroyed(android.graphics.SurfaceTexture))
 ```java
 public void onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height) {
     if(mSurfaceTexture == null) {
@@ -31,9 +32,9 @@ public void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int h
 }
     
 public boolean onSurfaceTextureDestroyed(SurfaceTexture surface) {
-    //返回false表示需要手动释放SurfaceTexture，需要在播放结束后调用mSurfaceTexture.release()手动释放。
-    //返回true表示onSurfaceTextureDestroyed后系统会自动回收SurfaceTexture，但是要保证播放已经结束不需要再使用SurfaceTexture。
-    //我们这里采用自动回收SurfaceTexture的方式，播放结束将mSurfaceTexture设置为null，触发自动回收。
+    //返回false, 需要在播放结束后调用mSurfaceTexture.release()手动释放
+    //返回true, 系统会回收SurfaceTexture
+    //mSurfaceTexture持有TextureView创建的SurfaceTexture，播放结束后将mSurfaceTexture设置为null，触发系统回收。
     return (mSurfaceTexture == null);
 }
 
@@ -63,7 +64,7 @@ public void reinitTextureView(TextureView view) {
     }
 }
 ```
-释放备份的surfaceTexture
+释放SurfaceTexture
 ```java
 private void videoPlayEnd() {
 
