@@ -11,6 +11,7 @@ public void reload(String url, boolean flushBuffer)
 建议在`直播`场景下使用   
 1. 发起重连的行为   
 2. 播放新的视频
+3. 收到onInfo消息：MEDIA_INFO_SUGGEST_RELOAD
 
 ### 使用示例
 ```java
