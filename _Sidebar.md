@@ -5,6 +5,7 @@
 * [[KSYMediaPlayer基本调用示例|KSYMediaPlayerBasicExample]]
 
 ## 特色功能说明
+* [[reload|reload]]
 * [[重连|reconnectAndRestart]]
 * [[最大缓存时长|bufferTimeMax]]
 * [[视频拉伸|scaleVideo]]
