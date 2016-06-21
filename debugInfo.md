@@ -41,6 +41,82 @@ public int getVideoWidth()
 public int getVideoHeight()
 ```
 
+### 首个视频/音频帧的出现时间
+需设置IMediaPlayer.OnInfoListener监听器，并监听回调事件
+```java
+public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoListener() {
+    @Override
+    public boolean onInfo(IMediaPlayer iMediaPlayer, int info, int extra) {
+        switch(info) {
+            case IMediaPlayer.MEDIA_INFO_AUDIO_RENDERING_START:
+                Log.d(TAG, "First Audio!");
+                break;
+            case IMediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START:
+                Log.d(TAG, "First Video!");
+                break;
+            }
+
+            return false;
+    }
+};
+```
+
+### 当前播放进度
+```java
+/**
+ * @return 当前播放进度，单位：Ms
+ */
+public long getCurrentPosition()
+```
+
+### 播放时长
+```java
+/**
+ * @return 视频总时长，单位：Ms
+ */
+public long getDuration()
+```
+
+### 获取可播放时长
+播放点播视频时，本功能可用，且需设置IMediaPlayer.OnBufferingUpdateListener
+```java
+private SeekBar mPlayerSeekbar;
+
+mPlayerSeekbar.setMax((int)ksyMediaPlayer.getDuration());
+mPlayerSeekbar.setProgress((int)ksyMediaPlayer.getCurrentPosition());
+private IMediaPlayer.OnBufferingUpdateListener mOnBufferingUpdateListener = new IMediaPlayer.OnBufferingUpdateListener() {
+    @Override
+    public void onBufferingUpdate(IMediaPlayer mp, int percent) {
+        long duration = ksyMediaPlayer.getDuration();
+        long progress = duration * percent/100;
+        mPlayerSeekbar.setSecondaryProgress((int)progress);
+    }
+};
+```
+### 卡顿次数
+```java
+/**
+ * @return 卡度次数
+ */
+public int bufferEmptyCount()
+```
+
+### 卡顿总时长
+```java
+/**
+ * @return 卡度总时长，单位：Second
+ */
+public float bufferEmptyDuration()
+```
+
+### 最大缓冲时长
+```java
+/**
+ * @return 卡度总时长，单位：Second
+ */
+public float getBufferTimeMax()
+```
+
 ### QOS信息
 在播放过程中获取播放器缓存数据等信息
 ```java
@@ -94,3 +170,21 @@ public long getDownloadDataSize()
 ```
 
 ### 码率计算
+```java
+// 视频开播时间点
+long mVideoStartTime = System.currentTimeMillis();
+
+// 播放中，时间点1
+long mVideoTime1 = System.currentTimeMillis();
+long mVideoDownloadSize1 = getDownloadSize();
+
+// 播放中，当前时间，大于时间点1
+long mVideoTime2 = System.currentTimeMillis();
+long mVideoDownloadSize2 = getDownloadSize();
+
+// 平均码率
+long averageBitrate = mVideoDownloadSize2 / (mVideoTime2 - mVideoStartTime);
+
+// 瞬时码率
+long realBitrate = (mVideoDownloadSize2 - mVideoDownloadSize1) / (mVideoTime2 - mVideoTime1);
+```
