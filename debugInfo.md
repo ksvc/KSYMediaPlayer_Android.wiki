@@ -176,11 +176,11 @@ long mVideoStartTime = System.currentTimeMillis();
 
 // 播放中，时间点1
 long mVideoTime1 = System.currentTimeMillis();
-long mVideoDownloadSize1 = getDownloadSize();
+long mVideoDownloadSize1 = getDownloadDataSize();
 
 // 播放中，当前时间，大于时间点1
 long mVideoTime2 = System.currentTimeMillis();
-long mVideoDownloadSize2 = getDownloadSize();
+long mVideoDownloadSize2 = getDownloadDataSize();
 
 // 平均码率
 long averageBitrate = mVideoDownloadSize2 / (mVideoTime2 - mVideoStartTime);
