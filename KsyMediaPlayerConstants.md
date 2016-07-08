@@ -24,7 +24,7 @@ OnErrorListener回调时错误类型定义：
 
 |	变量名         |  数值  | 	含义  		|
 |:-------------------:|:------:|:------------------------:|
-|MEDIA_ERROR_UNKNOWN| 1 | 未指定的播放器错误 |
+|MEDIA_ERROR_UNKNOWN| 1 | 未知的播放器错误 |
 |MEDIA_ERROR_SERVER_DIED|100|多媒体服务器出错|
 |MEDIA_ERROR_NOT_VALID_FOR_PROGRESSIVE_PLAYBACK|200|流媒体封装格式并不支持渐进播放|
 |MEDIA_ERROR_IO|-1004|文件或网络相关操作错误|
