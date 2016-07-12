@@ -10,7 +10,7 @@ public void setTimeout(int timeSecond)
 ```java
 Android SDK v1.4.1及以后版本
 /**
- * @param prepareTimeout prepareAsync的超时阈值，单位为秒，默认值为10s
+ * @param prepareTimeout 网络链接超时阈值，单位为秒，默认值为10s
  * @param readTimeout 读取数据超时阈值，单位为秒，默认值30s
  */
 public void setTimeout(int prepareTimeout, int readTimeout)
