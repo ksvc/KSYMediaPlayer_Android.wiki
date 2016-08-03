@@ -1,1 +1,20 @@
-Welcome to the KSYMediaPlayer_Android wiki!
+# [[Home|Home]]
+
+## 播放环节说明
+* [[集成SDK注意事项|SDKIntegration]]
+* [[KSYMediaPlayer基本调用示例|KSYMediaPlayerBasicExample]]
+* [[Debug信息|debugInfo]]
+* [[播放器预定义常量|KsyMediaPlayerConstants]]
+
+## 特色功能说明
+* [[reload|reload]]
+* [[重连|reconnectAndRestart]]
+* [[最大缓存时长|bufferTimeMax]]
+* [[视频拉伸|scaleVideo]]
+* [[视频旋转|rotate]]
+* [[视频截图|screenShot]]
+* [[硬解|hardwareDecode]]
+* [[超时阈值|timeout]]
+* [[原始视频数据|rawVideoData]]
+
+## [[FAQ|FAQ]]
