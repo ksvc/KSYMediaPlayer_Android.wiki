@@ -16,5 +16,6 @@
 * [[硬解|hardwareDecode]]
 * [[超时阈值|timeout]]
 * [[原始视频数据|rawVideoData]]
+* [[视频格式探测|androidProbeMediaInfo]]
 
 ## [[FAQ|FAQ]]
