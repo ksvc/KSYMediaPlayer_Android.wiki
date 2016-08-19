@@ -18,6 +18,8 @@ OnInfoListener回调时的消息类型定义如下:
 |	MEDIA_INFO_VIDEO_ROTATION_CHANGED|10001|视频方向改变|
 |	MEDIA_INFO_AUDIO_RENDERING_START|10002|音频开始播放|
 |       MEDIA_INFO_SUGGEST_RELOAD|40020|建议reload|
+|       MEDIA_INFO_HARDWARE_DECODE|41000|播放器使用硬解播放视频|
+|       MEDIA_INFO_SOFTWARE_DECODE|41001|播放器使用软解播放视频|
 
 ##### Error类型
 OnErrorListener回调时错误类型定义：
