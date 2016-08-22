@@ -3,7 +3,7 @@
 * 支持CPU架构：armv7a/arm64/x86
 
 #### 配置工程
-首先需将SDK的资源引入至开发工程中，去**目标路径**如下：
+首先需将SDK的资源引入至开发工程中，**目标路径**如下：
 ```
 {project_path}/libs/libksyplayer.jar 
 {project_path}/libs/libksystat.jar
@@ -25,7 +25,11 @@ dependencies {
     compile fileTree(include: '*/so', dir: 'libs/x86')
 }
 ```
-
+#### 混淆
+请不要混淆SDK提供的jar包，在混淆配置中可添加如下语句
+```
+-keep class com.ksyun.media.player.**{ *; }
+```
 #### 系统权限
 在您开始开发前，需要在您AndroidManifest.xml里添加如下权限，如若没有添加相应的权限，则会出现播放错误
 ```java
