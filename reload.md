@@ -39,6 +39,12 @@ public void reload(String url, KSYReloadMode reloadMode)
 2. 播放新的视频   
 3. 收到onInfo消息：MEDIA_INFO_SUGGEST_RELOAD
 
+### 注意
+当收到onInfo消息：MEDIA_INFO_SUGGEST_RELOAD时建议调用
+```java
+ksyMediaPlayer.reload(url, KSYReloadMode.KSY_RELOAD_MODE_ACCURATE)
+```
+
 ### 使用示例
 ```java
 KSYMediaPlayer ksyMediaPlayer;
