@@ -4,6 +4,7 @@
 * [[集成SDK注意事项|SDKIntegration]]
 * [[KSYMediaPlayer基本调用示例|KSYMediaPlayerBasicExample]]
 * [[Debug信息|debugInfo]]
+* [[监听器|listeners]]
 * [[播放器预定义常量|KsyMediaPlayerConstants]]
 
 ## 特色功能说明
