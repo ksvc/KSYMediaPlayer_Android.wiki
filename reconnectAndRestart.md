@@ -7,6 +7,7 @@
 
 1.[使用reload](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/reload)   
 2.重置播放器(重连)
+
 **softReset与reset方法具有相同的功能，但softReste方法优化了重连过程中的黑屏现象，推荐使用**
 
 ```
