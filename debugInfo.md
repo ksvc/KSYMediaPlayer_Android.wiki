@@ -9,7 +9,7 @@ public String getVersion()
 ### 获取服务器IP
 ```java
 /**
- * @return 返回服务器地址
+ * @return 返回服务器地址，在收到 准备完成 onPrepared回调后有效
  */
 public String getServerAddress()
 ```
@@ -96,7 +96,7 @@ private IMediaPlayer.OnBufferingUpdateListener mOnBufferingUpdateListener = new 
 ### 卡顿次数
 ```java
 /**
- * @return 卡度次数
+ * @return 卡顿次数
  */
 public int bufferEmptyCount()
 ```
@@ -104,7 +104,7 @@ public int bufferEmptyCount()
 ### 卡顿总时长
 ```java
 /**
- * @return 卡度总时长，单位：Second
+ * @return 卡顿总时长，单位：Second
  */
 public float bufferEmptyDuration()
 ```
@@ -112,7 +112,7 @@ public float bufferEmptyDuration()
 ### 最大缓冲时长
 ```java
 /**
- * @return 卡度总时长，单位：Second
+ * @return 最大缓存时长，该值为直播场景下触发追赶的阈值，单位：Second
  */
 public float getBufferTimeMax()
 ```
