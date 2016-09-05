@@ -25,7 +25,7 @@ ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重�
 ksyMediaPlayer.start()
 ```
 #### 不清屏
-部分用户只是重连，不需要清屏，可以使用播放器提供的**softReset**接口，如下例子：
+部分用户只是重连，不需要清屏，可以使用播放器提供的**softReset**接口，例子如下所示：
 ```java
 SurfaceHolder mSurfaceHolder; // 在SurfaceChanged时保存SurfaceHolder
 
