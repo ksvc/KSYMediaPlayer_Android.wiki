@@ -15,17 +15,27 @@ public String getServerAddress()
 ```
 
 ### 网络相关信息
-在播放HTTP视频时，SDK提供DNS解析耗时和链接建立耗时
+在播放HTTP视频时，SDK提供**DNS解析耗时**、**链接建立耗时**和**首个数据包耗时**三个数据   
+获取方式如下所示   
+##### DNS解析耗时
 ```java
 Bundle bundle = ksyMediaPlayer.getMediaMeta();
 KSYMediaMeta meta = KSYMediaMeta.parse(bundle);
 if (meta != null)
-{
-    // 获取Http建联耗时
-    Log.d(TAG, "Http Connect Time Cost:" + meta.mHttpConnectTime);
-    // 获取Http DNS解析耗时
-    Log.d(TAG, "Http DNS Time Cost:" + meta.mAnalyzeDnsTime);         
-}
+    // 获取DNS解析耗时
+    Log.d(TAG, "Http DNS Analyze Time Cost:" + meta.getAnalyzeDnsTime());    
+```
+##### 链接建立耗时
+```java
+if (meta != null)
+    // 获取Http建连耗时
+    Log.d(TAG, "Http Connect Time Cost:" + meta.getConnectTime());  
+```
+##### 首个数据包时间
+```java
+if (meta != null)
+    // 获取Http首个数据包的耗时
+    Log.d(TAG, "Http First Data Packet Time Cost:" + meta.getFirstDataTime());  
 ```
 
 ### 视频宽高
