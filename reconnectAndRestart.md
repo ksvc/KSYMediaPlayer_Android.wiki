@@ -8,13 +8,29 @@
 1.[使用reload](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/reload)   
 2.重置播放器(重连)
 
-**softReset与reset方法具有相同的功能，但softReste方法优化了重连过程中的黑屏现象，推荐使用**
+> 需要注意的是，reload接口没有清屏的功能
 
+#### 清屏
+在播放新的视频时，部分用户希望清除屏幕内容，屏幕变为黑屏   
+可以使用播放器提供的**reset**接口，具体例子如下所示：
+```java
+SurfaceHolder mSurfaceHolder; // 在SurfaceChanged时保存SurfaceHolder
+
+ksyMediaPlayer.reset();
+ksyMediaPlayer.setDataSource(mUrl);
+ksyMediaPlayer.prepareAsync();
+ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重新设置SurfaceHolder，播放器才能渲染
+
+// 在onPrepared回调里
+ksyMediaPlayer.start()
 ```
+#### 不清屏
+部分用户只是重连，不需要清屏，可以使用播放器提供的**softReset**接口，如下例子：
+```java
 SurfaceHolder mSurfaceHolder; // 在SurfaceChanged时保存SurfaceHolder
 
 ksyMediaPlayer.softReset();
-//ksyMediaPlayer.reset();
+
 ksyMediaPlayer.setDataSource(mUrl);
 ksyMediaPlayer.prepareAsync();
 ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重新设置SurfaceHolder，播放器才能渲染
