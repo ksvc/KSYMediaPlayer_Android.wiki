@@ -126,7 +126,7 @@ private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.O
 		}
 	}
 }
-
+```
 #### 停止播放
 ```java
 if(ksyMediaPlayer != null)
