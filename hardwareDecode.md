@@ -16,7 +16,7 @@ public enum KSYDecodeMode {
 }
 
 /**
- * @param flag 开启硬解的标志位
+ * @param mode 硬解模式
  */
 public void setDecodeMode(KSYDecodeMode mode)
 ```
