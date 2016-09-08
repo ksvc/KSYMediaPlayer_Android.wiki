@@ -21,7 +21,7 @@ public int getVideoWidth()
 public int getVideoHeight()
 ```
 
-### 首个视频/音频帧的出现时间
+### 渲染首个视频与播放首个音频帧
 需设置IMediaPlayer.OnInfoListener监听器，并监听回调事件
 ```java
 public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoListener() {
