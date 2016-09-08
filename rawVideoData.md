@@ -1,3 +1,27 @@
+### 获取视频数据
+#### 注意事项
+该功能只在**软解**时有效   
+**硬解**时会将视频数据直接输出至Surface，难以获取视频数据
+
+#### 基本设置
+##### 视频数据格式
+必须在调用 **prepareAsync** 之前设置
+```java
+ksyMediaPlayer.setOption(KSYMediaPlayer.OPT_CATEGORY_PLAYER, "overlay-format", KSYMediaPlayer.SDL_FCC_RV32);
+```
+上述代码是将输出的视频数据格式设置为 **RGBA8888**
+
+##### 缓存管理
+开发者需申请相应的缓存，并交予播放器，播放器方可将视频数据交予开发者
+```java
+ByteBuffer rawBuffer[] = new ByteBuffer[5]; // 5 is just an example.
+for(int index=0; index<rawBuffer.length; index++)
+{
+	rawBuffer[index] = ByteBuffer.allocate(mVideoWidth * mVideoHeight * 4); // make sure buffer Not smaller than video resolution
+	ksyMediaPlayer.addVideoRawBuffer(rawBuffer[index].array());
+}
+```
+#### 使用示例
 ```java
 //[important]make sure it is called before "prepareAsync"
 ksyMediaPlayer.setOption(KSYMediaPlayer.OPT_CATEGORY_PLAYER, "overlay-format", KSYMediaPlayer.SDL_FCC_RV32);
@@ -5,14 +29,14 @@ ksyMediaPlayer.setOption(KSYMediaPlayer.OPT_CATEGORY_PLAYER, "overlay-format", K
 ByteBuffer rawBuffer[] = new ByteBuffer[5];		//5 buffers is just an example
 for(int index=0; index<rawBuffer.length; index++)
 {
-	rawBuffer[index] = ByteBuffer.allocate(1280*720*4);     //make sure it is big enougth, not smaller than the maximum video resolution
+	rawBuffer[index] = ByteBuffer.allocate(mVideoWidth * mVideoHeight * 4);     //make sure it is big enough, not smaller than the maximum video resolution
 	ksyMediaPlayer.addVideoRawBuffer(rawBuffer[index].array());
 }
 
 ksyMediaPlayer.setVideoRawDataListener(new KSYMediaPlayer.OnVideoRawDataListener() {
 	@Override
 	public void onVideoRawDataAvailable(IMediaPlayer mp, byte[] buf, int size, int width, int height, int format) {
-		//todo: handle rgb raw data. 
+		//todo: handle RGB raw data. 
 		//You can handle it in another thread, but never forget calling addVideoRawBuffer after it is done
 		//....
 		
