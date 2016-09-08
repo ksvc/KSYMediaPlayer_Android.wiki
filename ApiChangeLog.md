@@ -4,6 +4,9 @@
 ### v1.5.1
 * Release Note: [https://github.com/ksvc/KSYMediaPlayer_Android/releases/tag/v1.5.1](https://github.com/ksvc/KSYMediaPlayer_Android/releases/tag/v1.5.1)
 
+##### 相关Wiki
+[setDecodeMode](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/hardwareDecode)   
+[reload](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/reload)
 ##### 新增接口
 ```java
 public void setDecodeMode(KSYDecodeMode mode)
