@@ -35,6 +35,10 @@ for(KSYProbeMediaInfo.KSYProbeMediaData audio : audioArray)
 ```
 
 ### 视频缩略图
+如有播放本地视频或获取本地视频的缩略图的需求，建议使用SDK提供的点播库，因点播库支持更多的文件格式和音视频标准 
+
+> 具体可参见：https://github.com/ksvc/KSYMediaPlayer_Android/wiki/LiveAndVod
+  
 下面将简要介绍接口的参数含义
 ```java
 /**
