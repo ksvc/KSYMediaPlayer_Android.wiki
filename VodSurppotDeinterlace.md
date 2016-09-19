@@ -1,0 +1,29 @@
+### 接口定义
+#### 版本v1.5.2及之后
+```java
+public enum KSYDeinterlaceMode{
+    KSY_Deinterlace_Close,
+    KSY_Deinterlace_Open,
+    KSY_Deinterlace_Auto,
+}
+
+/**
+ * @param mode 设置接口
+ */
+public void setDeinterlaceMode(KSYDeinterlaceMode mode)
+```
+SDK提供三种解码模式，其含义如下所示   
+
+|   名字  |     含义   |
+|:-------:|:---------:|
+|KSY_Deinterlace_Open|播放器打开反交错功能|
+|KSY_Deinterlace_Close|播放器关闭反交错功能|
+|KSY_Deinterlace_Auto|播放器自动检测是否打开反交错功能。目前该设置暂不支持，设置默认为关闭|
+
+### 调用要点
+播放器默认反交错功能为**关闭**状态，需要在播放器创建后调用此设置接口(目前此版本不支持播放过程中动态设置，将在下个版本中支持)。此设置的与播放器的生命周期相同。销毁重建播放器此设置失效，需重新设置。
+### 调用事例
+```java
+ksyMediaPlayer = new KSYMediaPlayer.Builder(mContext).build();
+ksyMediaPlayer.setDeinterlaceMode(KSYMediaPlayer.KSYDeinterlaceMode.KSY_Deinterlace_Open);
+```
