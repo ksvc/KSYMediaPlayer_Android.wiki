@@ -28,6 +28,5 @@ SDK提供三种解码模式，其含义如下所示
 ksyMediaPlayer = new KSYMediaPlayer.Builder(mContext).build();
 //开启反交错功能
 ksyMediaPlayer.setDeinterlaceMode(KSYMediaPlayer.KSYDeinterlaceMode.KSY_Deinterlace_Open);
-//关闭反交错功能
-ksyMediaPlayer.setDeinterlaceMode(KSYMediaPlayer.KSYDeinterlaceMode.KSY_Deinterlace_Close);
+
 ```
