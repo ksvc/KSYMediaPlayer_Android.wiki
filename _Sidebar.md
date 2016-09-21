@@ -14,13 +14,13 @@
 ## 特色功能说明
 * [[reload|reload]]
 * [[重连|reconnectAndRestart]]
-* [[最大缓存时长|bufferTimeMax]]
+* [[直播追赶|bufferTimeMax]]
 * [[视频拉伸|scaleVideo]]
 * [[视频旋转|rotate]]
 * [[视频截图|screenShot]]
 * [[硬解|hardwareDecode]]
 * [[超时阈值|timeout]]
 * [[原始视频数据|rawVideoData]]
-* [[视频格式探测|androidProbeMediaInfo]]
+* [[视频格式探测与视频缩略图|androidProbeMediaInfo]]
 
 ## [[FAQ|FAQ]]
