@@ -1,4 +1,6 @@
 ### 接口定义
+#### 版本v1.5.3     
+    此版本支持播放过程中动态调用setDeinterlaceMode开启或关闭反交错功能。
 #### 版本v1.5.2及之后
 ```java
 public enum KSYDeinterlaceMode{
