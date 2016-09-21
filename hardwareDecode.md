@@ -28,6 +28,15 @@ SDK提供三种解码模式，其含义如下所示
 |KSY_DECODE_MODE_AUTO|SDK尝试使用硬解，当机器不在白名单里时，自动切换至软解|
 |KSY_DECODE_MODE_HARDWARE|SDK尝试使用硬解，当机器不在白名单里时，自动切换至软解|
 
+在创建好解码器之后，无论是**硬解**还是**软解**，播放器都会通过监听器**OnInfoListener**将当前使用的解码类型告知使用者   
+```java
+硬解: MEDIA_INFO_SOFTWARE_DECODE
+软解: MEDIA_INFO_SOFTWARE_DECODE
+```
+> 该消息通知的SDK版本要求: v1.4.6 or later
+
+具体消息定义可参见：https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KsyMediaPlayerConstants
+
 ### 硬解前后台切换黑屏/花屏
 [解决方法](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/UseTextureViewToDisaplay)
 
