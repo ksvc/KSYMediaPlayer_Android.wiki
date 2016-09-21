@@ -35,6 +35,7 @@ for(KSYProbeMediaInfo.KSYProbeMediaData audio : audioArray)
 ```
 
 ### 视频缩略图
+该功能可获取本地视频的缩略图   
 如有播放本地视频或获取本地视频的缩略图的需求，建议使用SDK提供的点播库，因点播库支持更多的文件格式和音视频标准 
 
 > 具体可参见：https://github.com/ksvc/KSYMediaPlayer_Android/wiki/LiveAndVod
@@ -68,18 +69,18 @@ KSYProbeMediaInfo mediaInfo = new KSYProbeMediaInfo();
 // 以视频首帧为缩略图，输出缩略图宽高与原视频保持一致
 Bitmap bitmap0 = mediaInfo.getVideoThumbnailAtTime(url, 0, 0, 0);
 
-// 以视频 targetTime 最近的一帧关键帧为缩略图，输出缩略图宽高与原视频保持一致
+// 以视频离 targetTime 最近的一帧关键帧为缩略图，输出缩略图宽高与原视频保持一致
 Bitmap bitmap1 = mediaInfo.getVideoThumbnailAtTime(url, targetTime, 0, 0);
 
-// 以视频 targetTime 最近的一帧关键帧为缩略图
+// 以视频离 targetTime 最近的一帧关键帧为缩略图
 // 输出缩略图宽为 targetVideoWidth，高度 会根据原视频的宽高比例做出缩放
 Bitmap bitmap2 = mediaInfo.getVideoThumbnailAtTime(url, targetTime, targetVideoWidth, 0);
 
-// 以视频 targetTime 最近的一帧关键帧为缩略图
+// 以视频离 targetTime 最近的一帧关键帧为缩略图
 // 输出缩略图高为 targetVideoHeight，宽度 会根据原视频的宽高比例做出缩放
 Bitmap bitmap3 = mediaInfo.getVideoThumbnailAtTime(url, targetTime, 0, targetVideoHeight);
 
-// 以视频 targetTime 最近的一帧关键帧为缩略图
+// 以视频离 targetTime 最近的一帧关键帧为缩略图
 // 输出缩略图宽为 targetVideoWidth，高度为 targetVideoHeight
 Bitmap bitmap4 = mediaInfo.getVideoThumbnailAtTime(url, targetTime, targetVideoWidth, targetVideoHeight);
 ```
