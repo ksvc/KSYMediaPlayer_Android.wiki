@@ -53,6 +53,7 @@ dependencies {
 请不要混淆SDK提供的jar包，在混淆配置中可添加如下语句
 ```
 -keep class com.ksyun.media.player.**{ *; }
+-keep class com.ksy.statlibrary.**{ *;}
 ```
 ### 系统权限
 在您开始开发前，需要在您AndroidManifest.xml里添加如下权限，如若没有添加相应的权限，则会出现播放错误
