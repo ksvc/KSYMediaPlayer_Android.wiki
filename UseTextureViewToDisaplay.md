@@ -5,7 +5,7 @@
 
 ### 解决方案
 使用TextureView代替SurfaceView，但有如下要求：  
-1. 系统版本要求Android 4.0(API Level 14)及以上   
+1. 系统版本要求Android 4.1(API Level 16)及以上   
 2. 需将AndroidManifest.xml中的`android:hardwareAccelerated`设置为true
 
 ### TextureView使用
