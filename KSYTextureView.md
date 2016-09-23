@@ -132,7 +132,7 @@ private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.O
 ```
 ####新增接口:
 ```java
-     void runInBackground(boolean audioPlay);//audioPlay:true后台音频继续播放。 audioPlay:false停止所有播放
+     void runInBackground(boolean audioPlay);//audioPlay:true后台音频继续播放 audioPlay:false停止所有播放
      void runInForeground();
 ```
 
