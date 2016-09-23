@@ -1,4 +1,4 @@
-### 接口定义
+### 一. 接口定义
 #### v1.5.0 or earlier
 ```java
 /**
@@ -37,14 +37,14 @@ SDK提供三种解码模式，其含义如下所示
 
 具体消息定义可参见：https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KsyMediaPlayerConstants
 
-### 硬解前后台切换黑屏/花屏
+### 二. 硬解前后台切换黑屏/花屏
 [解决方法](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/UseTextureViewToDisaplay)
 
-### 注意事项
+### 三. 注意事项
 1. 使用``硬解功能``时建议使用``TextureView``
 2. 如若不使用``TextureView``, 而使用``纹理Id``创建``SurfaceTexture``, 最后释放资源时应```先释放播放器```, 再释放``SurfaceTexture``, 否则容易出现崩溃
 
-### 调用示例
+### 四. 调用示例
 #### v1.5.0 or earlier
 播放器默认使用**软解**，在调用本接口后播放器才会尝试使用硬解，如果机型不在白名单中，仍旧使用软解   
 SDK暂时只支持对264和265视频的硬解，且须在`prepareAsync`之前设置
