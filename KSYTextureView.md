@@ -16,7 +16,7 @@ KSYTextureView本质上也是一种View，所以需要首先在your_layout.xml�
         android:layout_height="match_parent"
         tools:targetApi="ice_cream_sandwich"/>
 ```
-布局完成后就可以在代码中对KSYTextureView 进行相应的调用。KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参考KSYMediaPlayer接口调用方式。
+布局完成后就可以在代码中对KSYTextureView 进行相应的调用。KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参考KSYMediaPlayer接口调用方式,下面我们对KSYTextureView的主要调用点进行说明:
 
 #### 播放初始化
 ```java
@@ -120,7 +120,7 @@ private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.O
         }
     }
 ```
-以上就是KSYTextureView的主要调用处理，具体的用法请参考demo中的TextureVideoActivity.java文件中的调用。
+以上就是KSYTextureView的主要调用处理，具体的用法请参考demo的TextureVideoActivity.java文件中的调用。
 
 ###KSYTextureView与KSYMediaPlayer接口改动
 相比于KSYMediaPlayer的接口KSYTextureView有如下改动：
