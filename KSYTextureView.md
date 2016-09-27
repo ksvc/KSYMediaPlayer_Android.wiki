@@ -121,7 +121,7 @@ KSYTextureView本质上也是一种View，所以需要首先在your_layout.xml�
 ```
 以上就是KSYTextureView的主要调用处理，具体的用法请参考demo的TextureVideoActivity.java文件中的调用。
 
-###KSYTextureView与KSYMediaPlayer接口改动
+###KSYTextureView与KSYMediaPlayer接口对比
 相比于KSYMediaPlayer的接口KSYTextureView有如下改动：
 ####去掉接口:
 ```java
