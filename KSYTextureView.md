@@ -1,5 +1,5 @@
 ### KSYTextureView介绍
-&ensp;&ensp;&ensp;&ensp;KSYTextureView是对KSYMediaPlayer和TextureView进行的封装。在保留KSYMediaPlayer接口的基础上将显示逻辑拿到KSYTextureView内部进行管理，用户无需再对显示再进行处理。同时使用KSYTextureView可以解决之前版本在进行(KSYMediaPlayer+TextureView)硬解播放时，调用播放器接口进行缩放、旋转、截屏无效的问题。当然KSYTextureView也支持软解播放。
+&ensp;&ensp;&ensp;&ensp;KSYTextureView是对KSYMediaPlayer和TextureView进行的封装。在保留KSYMediaPlayer接口的基础上将显示逻辑拿到KSYTextureView内部进行管理，用户无需再对显示再进行处理。同时使用KSYTextureView可以解决之前版本在进行硬解KSYMediaPlayer+TextureView播放时，调用播放器接口进行缩放、旋转、截屏无效的问题。当然KSYTextureView也支持软解播放。
  
 ### 生效版本
 v1.5.4及以上版本。
@@ -8,7 +8,7 @@ v1.5.4及以上版本。
 Android 4.1(API Level 16)及以上
 
 ### 基本用法
-KSYTextureView本质上也是一种View，所以需要首先在your_layout.xml布局中进行声明
+KSYTextureView本质上也是一种View，所以需要首先在your_layout.xml中进行布局
 ```xml
     <com.ksyun.media.player.KSYTextureView
         android:id="@+id/ksy_textureview"
@@ -16,7 +16,7 @@ KSYTextureView本质上也是一种View，所以需要首先在your_layout.xml�
         android:layout_height="match_parent"
         tools:targetApi="ice_cream_sandwich"/>
 ```
-布局完成后就可以在代码中对KSYTextureView 进行相应的调用。KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参考KSYMediaPlayer接口调用方式,下面我们对KSYTextureView的主要调用点进行说明:
+布局完成后就可以在代码中对KSYTextureView进行相应的调用。KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参考KSYMediaPlayer接口调用方式,下面我们对KSYTextureView的主要调用点进行说明:
 
 #### 播放初始化
 ```java
