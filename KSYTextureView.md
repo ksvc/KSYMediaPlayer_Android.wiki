@@ -53,13 +53,13 @@ KSYTextureView本质上也是一种View，所以需要首先在your_layout.xml�
     private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.OnPreparedListener() {
         @Override
         public void onPrepared(IMediaPlayer mp) {
-	    if(mVideoView != null) {
-	        // 设置视频伸缩模式，此模式为裁剪模式
-		mVideoView.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
-		// 开始播放视频
-		mVideoView.start();
-	    }
-	}
+            if(mVideoView != null) {
+                // 设置视频伸缩模式，此模式为裁剪模式
+                mVideoView.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
+                // 开始播放视频
+                mVideoView.start();
+            }
+        }
     }
 ```
 #### 停止播放
