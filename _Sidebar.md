@@ -11,6 +11,9 @@
    * [[网络相关信息|NetworkInformation]]
    * [[卡顿相关信息|VideoLagInfomation]]
 
+## 播放控件
+* [[KSYTextureView|KSYTextureView]]
+
 ## 特色功能说明
 * [[reload|reload]]
 * [[重连|reconnectAndRestart]]
