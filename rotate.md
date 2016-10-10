@@ -8,7 +8,8 @@ public boolean setRotateDegree(int degree)
 ```
 
 ### 使用场景
-只在**软解**时此接口有效
+**软解**时可直接使用KSYMediaPlayer   
+**硬解**建议使用播放控件[KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView)
 
 ### 使用示例
 ```java
