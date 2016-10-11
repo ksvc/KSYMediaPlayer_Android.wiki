@@ -1,7 +1,7 @@
 # [[Home|Home]]
 
 ## [[接口修改说明|ApiChangeLog]]
-## [[API速查|https://ksvc.github.io/KSYMediaPlayer_Android/docs/index.html]]
+## [[API接口速查|https://ksvc.github.io/KSYMediaPlayer_Android/docs/index.html]]
 ## 播放环节说明
 * [[集成SDK注意事项|SDKIntegration]]
 * [[KSYMediaPlayer基本调用示例|KSYMediaPlayerBasicExample]]
