@@ -1,4 +1,4 @@
-# [[Home|Home]]
+# [[金山云Android播放SDK主页|Home]]
 
 ## [[接口修改说明|ApiChangeLog]]
 ## [[API接口速查|https://ksvc.github.io/KSYMediaPlayer_Android/docs/index.html]]
