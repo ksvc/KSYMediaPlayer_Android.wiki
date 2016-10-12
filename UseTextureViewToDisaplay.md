@@ -4,7 +4,11 @@
 前后台切换时SurfaceView的Surface会被销毁和重新创建，因此必须销毁和重新创建硬件解码器，这样有可能出现花屏或黑屏的问题。
 
 ### 解决方案
-使用TextureView代替SurfaceView，但有如下要求：  
+使用1.5.4(包括1.5.4)以上版本SDK建议使用KSYTextureView，具体用法见：
+https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView
+
+1.5.4以下版本使用TextureView代替SurfaceView，用法见**[TextureView使用](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/UseTextureViewToDisaplay/_edit#textureview%E4%BD%BF%E7%94%A8)**
+### 使用要求：  
 1. 系统版本要求Android 4.1(API Level 16)及以上   
 2. 需将AndroidManifest.xml中的`android:hardwareAccelerated`设置为true
 
