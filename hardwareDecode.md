@@ -38,10 +38,10 @@ SDK提供三种解码模式，其含义如下所示
 具体消息定义可参见：https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KsyMediaPlayerConstants
 
 ### 二. 硬解前后台切换黑屏/花屏
-[解决方法](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/UseTextureViewToDisaplay)
+[解决方法:KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView)
 
 ### 三. 注意事项
-1. 使用``硬解功能``时建议使用``TextureView``
+1. 使用``硬解功能``时建议使用``KSYTextureView``
 2. 如若不使用``TextureView``, 而使用``纹理Id``创建``SurfaceTexture``, 最后释放资源时应```先释放播放器```, 再释放``SurfaceTexture``, 否则容易出现崩溃
 
 ### 四. 调用示例
