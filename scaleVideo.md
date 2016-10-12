@@ -44,7 +44,7 @@ private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.O
             if (ksyMediaPlayer != null) {
                 if(mVideoSurfaceView != null)
                 {
-                    mVideoSurfaceView.setVideoScalingMode(KSYMediaPlayer. VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
+                    mVideoSurfaceView.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
                 }
 
                 ksyMediaPlayer.start();
