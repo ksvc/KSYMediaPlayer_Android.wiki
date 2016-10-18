@@ -110,7 +110,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
         }
     }
 ```
-#### 分享处理
+#### 分享处理(sdk>=v1.6.1)
 在播放界面进行分享QQ、微信等操作时，需要在触发分享事件时调用```void setComeBackFromShare(boolean comeBackFromShare)```方法，comeBackFromShare为true表示需要从分享返回。如果没有调用此函数分享回来后会有一直黑屏问题，下面以QQ分享为例：
 ```java 
     btn_shareQQ.setOnClickListener(new View.OnClickListener() {
