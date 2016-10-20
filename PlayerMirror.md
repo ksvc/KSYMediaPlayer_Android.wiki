@@ -15,6 +15,7 @@ public boolean setMirror(boolean mirror)
 ```
 
 ### 使用场景
+在``prepareAsync``之前或之后调用均可
 #### 软解
 使用KSYMediaPlayer和KSYTextureView均可
 
