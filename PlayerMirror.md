@@ -20,8 +20,8 @@ public boolean setMirror(boolean mirror)
 使用KSYMediaPlayer和KSYTextureView均可
 
 #### 硬解
-建议使用KSYTextureView   
-类KSYMediaPlayer在硬解情况下无法做到镜像播放
+* 只有KSYTextureView支持硬解情况下的setMirror功能，建议使用KSYTextureView；
+* KSYMediaPlayer类在硬解情况下无法做到镜像播放；
 
 ### 使用示例
 使用KSYMediaPlayer
