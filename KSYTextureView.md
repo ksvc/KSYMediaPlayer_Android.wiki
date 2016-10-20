@@ -116,6 +116,9 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
     btn_shareQQ.setOnClickListener(new View.OnClickListener() {
         @Override
         public void onClick(View view) {
+            if(mVideoView != null){
+                mVideoView.setComeBackFromShare(true);
+            }
             tencent =  Tencent.createInstance("1105762334", getApplicationContext());
             final Bundle params = new Bundle();
             params.putInt(QQShare.SHARE_TO_QQ_KEY_TYPE, QQShare.SHARE_TO_QQ_TYPE_DEFAULT);
@@ -126,9 +129,6 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
             params.putString(QQShare.SHARE_TO_QQ_APP_NAME,  "测试应用222222");
             params.putInt(QQShare.SHARE_TO_QQ_EXT_INT,  80);
             tencent.shareToQQ(TextureVideoActivity.this, params,mShareListener );
-            if(mVideoView != null){
-                mVideoView.setComeBackFromShare(true);
-            }
         }
    });
 ```
