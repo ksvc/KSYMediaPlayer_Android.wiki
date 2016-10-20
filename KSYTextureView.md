@@ -9,6 +9,35 @@ v1.5.4及以上版本。
 ### Android版本要求
 Android 4.1(API Level 16)及以上
 
+### 注意事项
+#### 分享处理
+> 版本要求: v1.6.1及以上
+
+在播放界面将视频分享至微信、QQ时，在**分享前**需调用``setComeBackFromShare(boolean comeBackFromShare)``方法，参数comeBackFromShare为true表示要做视频分享。   
+如果没有调用此函数分享回来后会有一直黑屏问题，下面以QQ分享为例：
+```java 
+    btn_shareQQ.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View view) {
+            // 调用对应的接口
+            if(mVideoView != null){
+                mVideoView.setComeBackFromShare(true);
+            }
+            // 分享视频至QQ所需的设置
+            tencent =  Tencent.createInstance("1105762334", getApplicationContext());
+            final Bundle params = new Bundle();
+            params.putInt(QQShare.SHARE_TO_QQ_KEY_TYPE, QQShare.SHARE_TO_QQ_TYPE_DEFAULT);
+            params.putString(QQShare.SHARE_TO_QQ_TITLE, "要分享的标题");
+            params.putString(QQShare.SHARE_TO_QQ_SUMMARY,  "要分享的摘要");
+            params.putString(QQShare.SHARE_TO_QQ_TARGET_URL,  "http://www.qq.com/news/1.html");
+            params.putString(QQShare.SHARE_TO_QQ_IMAGE_URL,"http://imgcache.qq.com/qzone/space_item/pre/0/66768.gif");
+            params.putString(QQShare.SHARE_TO_QQ_APP_NAME,  "测试应用222222");
+            params.putInt(QQShare.SHARE_TO_QQ_EXT_INT,  80);
+            tencent.shareToQQ(TextureVideoActivity.this, params,mShareListener );
+        }
+   });
+```
+
 ### 基本用法
 首先需在你的布局中添加**KSYTextureView**
 ```xml
@@ -110,28 +139,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
         }
     }
 ```
-#### 分享处理(sdk>=v1.6.1)
-在播放界面进行分享QQ、微信等操作时，需要在触发分享事件时调用```void setComeBackFromShare(boolean comeBackFromShare)```方法，comeBackFromShare为true表示需要从分享返回。如果没有调用此函数分享回来后会有一直黑屏问题，下面以QQ分享为例：
-```java 
-    btn_shareQQ.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View view) {
-            if(mVideoView != null){
-                mVideoView.setComeBackFromShare(true);
-            }
-            tencent =  Tencent.createInstance("1105762334", getApplicationContext());
-            final Bundle params = new Bundle();
-            params.putInt(QQShare.SHARE_TO_QQ_KEY_TYPE, QQShare.SHARE_TO_QQ_TYPE_DEFAULT);
-            params.putString(QQShare.SHARE_TO_QQ_TITLE, "要分享的标题");
-            params.putString(QQShare.SHARE_TO_QQ_SUMMARY,  "要分享的摘要");
-            params.putString(QQShare.SHARE_TO_QQ_TARGET_URL,  "http://www.qq.com/news/1.html");
-            params.putString(QQShare.SHARE_TO_QQ_IMAGE_URL,"http://imgcache.qq.com/qzone/space_item/pre/0/66768.gif");
-            params.putString(QQShare.SHARE_TO_QQ_APP_NAME,  "测试应用222222");
-            params.putInt(QQShare.SHARE_TO_QQ_EXT_INT,  80);
-            tencent.shareToQQ(TextureVideoActivity.this, params,mShareListener );
-        }
-   });
-```
+
 #### 播放释放
 当不再进行播放且要离开所在Activity时，需要调用release将播放释放。注意此调用只有在不再进行播放且离开Activity时才能调用。如果只是停止此次播放以便播放新的视频请参看上面的"再次播放"说明。
 ```java
