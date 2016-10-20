@@ -8,7 +8,7 @@ Android播放SDK v1.6.1及以上
 ```java
 /**
  * 设置视频镜像显示
- * @param mirror true和false分别指镜像显示和正常显示
+ * @param mirror 设置是否镜像播放,true和false分别指镜像播放和正常显示
  * @return true和false分别指设置镜像成功或失败
  */
 public boolean setMirror(boolean mirror)
