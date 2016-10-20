@@ -21,6 +21,7 @@
 * [[直播追赶|bufferTimeMax]]
 * [[视频拉伸|scaleVideo]]
 * [[视频旋转|rotate]]
+* [[视频镜像|Mirror]]
 * [[视频截图|screenShot]]
 * [[硬解|hardwareDecode]]
 * [[超时阈值|timeout]]
