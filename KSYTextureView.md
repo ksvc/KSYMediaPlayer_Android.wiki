@@ -91,7 +91,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
 ```
 
 #### 前后台切换
-在播放过程中进行前后台切换时需要调用相应的接口：切后台调runInBackground，切回前台调runInForeground。在v1.6.1之后runInForeground的行为由原来的直接播放，调整为若调用runInBackground时设置为音频后台播放(即参数设为true)，则切回前台调用runInForeground后自动恢复播放状态。若调用runInBackground时设置参数为false，则切回前台调用runInForeground后播放仍处于暂停状态，需要用户手动调用播放start启动播放。
+在播放过程中进行前后台切换时需要调用相应的接口：切后台调runInBackground，切回前台调runInForeground。在v1.6.1之后runInForeground的行为由原来的直接播放调整为若调用runInBackground时设置为音频后台播放(即参数设为true)，则切回前台调用runInForeground后自动恢复播放状态。若调用runInBackground时设置参数为false，则切回前台调用runInForeground后播放仍处于暂停状态，需要用户手动调用播放start启动播放。
 ```java
     @Override
     protected void onPause() {
