@@ -1,3 +1,6 @@
+### 基本要求
+使用此功能需使用[点播库](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/LiveAndVod)
+
 ### 接口定义
 #### 版本v1.5.3     
     此版本支持播放过程中动态调用setDeinterlaceMode开启或关闭反交错功能。   
