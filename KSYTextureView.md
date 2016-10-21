@@ -106,14 +106,14 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
     ｝
 ```
 #### 播放新视频
-在开始新的播放之前需要调用reset对播放器进行重置，然后再开始新的播放。reset后设置的播放参数都会被重置，所以需要重新设置播放参数。
+在开始新的播放之前需要调用reset对播放器进行重置，然后再开始新的播放。需要注意的是reset后之前设置的播放参数都会被重置，所以reset后需要重新设置播放参数。
 ```java
     if (mVideoView != null){
         //当前有视频正在播放，需先停止当前播放
         mVideoView.stop();
         //重置播放
         mVideoView.reset();
-        //设置播放参数
+        //重新设置播放参数
         mVideoView.setBufferTimeMax(2.0f);
         mVideoView.setTimeout(5, 30);
         mVideoView.setRotateDegree(90);
