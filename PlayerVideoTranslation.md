@@ -26,9 +26,9 @@ public void setVideoOffset(float horizontal, float vertical)
 ```java
 // 使用KSYMediaPlayer
 KSYMediaPlayer ksyMediaPlayer;
-ksyMediaPlayer.setVideoOffset(0.0f, 0.3f);
+ksyMediaPlayer.setVideoOffset(0.0f, 0.6f);
 
 // 使用KSYTextureView
 KSYTextureView mVideoView;
-mVideoView.setVideoOffset(0.0f, 0.3f);
+mVideoView.setVideoOffset(0.0f, 0.6f);
 ```
