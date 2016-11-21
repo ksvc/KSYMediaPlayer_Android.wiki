@@ -28,5 +28,6 @@
 * [[原始视频数据|rawVideoData]]
 * [[视频格式探测与视频缩略图|androidProbeMediaInfo]]
 * [[视频反交错|VodSurppotDeinterlace]]
+* [[Assert资源目录视频播放|AssertVideoPlay]]
 
 ## [[FAQ|FAQ]]
