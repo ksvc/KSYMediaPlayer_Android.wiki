@@ -1,5 +1,6 @@
 ###精准seek
-针对播放短视频时进行seek操作经常会有无法seek到准确的位置的场景，故新增了接口```void seekTo(long msec, boolean accurate)```
+针对播放短视频时进行seek操作经常会有无法seek到准确的位置的场景，故新增了接口:   
+```void seekTo(long msec, boolean accurate)```
 
 ### 接口说明
 ```java
