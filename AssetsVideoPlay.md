@@ -10,7 +10,7 @@ KSYMediaPlayer ksyMediaPlayer;
 AssetFileDescriptor fd = null;
 try {
     String assetsVideo = "video.mp4"; //video.mp4为存储于assets目录下的视频文件
-    fd =  getAssets().openFd(assertVideo);
+    fd =  getAssets().openFd(assetsVideo);
     // 请务必调用此接口，提供视频的 offset和length
     ksyMediaPlayer.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
 } catch (Exception e) {
