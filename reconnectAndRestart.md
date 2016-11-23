@@ -52,3 +52,7 @@ ksyMediaPlayer.prepareAsync();
 // 在onPrepared回调里
 ksyMediaPlayer.start()
 ```
+#### 重连建议
+1.收到MEDIA_INFO_SUGGEST_RELOAD事件时，需要请进reload行重连操作;
+2.在直播过程中主播保持推流的情况下收到-1004(超时或IO错误)可进行重连。
+3.其它错误-10002，-10004在保证有推流的情况下也可适当进行重连。
