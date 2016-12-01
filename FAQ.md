@@ -12,8 +12,9 @@
  此问题主要出现在使用SurfaceView软解场景下，解决方法是在surfaceChanged中调用setVideoScalingMode使画面更新;    
  ```java
 public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
-    if(ksyMediaPlayer != null)
+    if(ksyMediaPlayer != null){
         //缩放方式根据需要自行设置
         ksyMediaPlayer.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
+    }
 }
  ```
