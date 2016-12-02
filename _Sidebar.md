@@ -17,6 +17,7 @@
 
 ## 特色功能说明
 * [[reload|reload]]
+* [[静音|mute]]
 * [[重连|reconnectAndRestart]]
 * [[直播追赶|bufferTimeMax]]
 * [[视频拉伸|scaleVideo]]
