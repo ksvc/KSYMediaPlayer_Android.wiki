@@ -119,8 +119,7 @@ KSYVideoView的调用接口与KSYMediaPlayer的调用方式相同,具体可参�
 
 ###其它
 ####KSYVideoView VS KSYTextureView
-KSYVideoView 可以理解为:KSYMediaPlayer+SurfaceView，而KSYTextureView可以理解为:KSYMediaPlayer+TextureView       
-故可知KSYTextureView当主线程有明显阻塞时会影响画面显示，而KSYVideoView不存在(具体原因请自行搜索SurfaceView与TextureView的差别)。但KSYTextureView在硬解时能够很好的支持旋转、缩放、截屏、镜像等功能。KSYTextureView的功能性要优于KSYVideoView，KSYVideoView只是作为KSYTextureView在android低版本上的补充。KSYTextureView主线程阻塞影响显示的问题，只要用户处理逻辑这个问题也是可以解决的。所以我们更建议使用KSYTextureView。
+&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;&#8194;KSYVideoView 可以理解为:KSYMediaPlayer+SurfaceView，而KSYTextureView可以理解为:KSYMediaPlayer+TextureView。故可知KSYTextureView当主线程有明显阻塞时会影响画面显示，而KSYVideoView不存在(具体原因请自行搜索SurfaceView与TextureView的差别)。但KSYTextureView在硬解时能够很好的支持旋转、缩放、截屏、镜像等功能。KSYTextureView的功能性要优于KSYVideoView，KSYVideoView只是作为KSYTextureView在android低版本上的补充。KSYTextureView主线程阻塞影响显示的问题，只要用户处理逻辑这个问题也是可以解决的。所以我们更建议使用KSYTextureView。
 
 
 
