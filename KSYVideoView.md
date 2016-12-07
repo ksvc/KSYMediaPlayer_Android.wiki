@@ -1,11 +1,10 @@
-##草稿
 ### KSYVideoView简介
 **KSYVideoView**继承了SurfaceView并对KSYMediaPlayer进行封装，接口与KSYMediaPlayer保持一致，但将**setSurface和setDisplay**两个接口去除，其相关逻辑已移至KSYVideoView内部处理，用户无需再做处理。   
 **KSYVideoView**在软解或硬解的情况下均可使用，但硬解暂不支持旋转、镜像、截屏操作(硬解强烈建议使用[KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView))   
 **KSYVideoView**继承了```SurfaceHolder.Callback```并在内部初始化时设置了对应的监听器，用户无需再设置SurfaceHolder.Callback监听
 
 ### 版本要求
-v1.x.x及以上版本。
+v1.6.7及以上版本。
 
 ### Android版本要求
 Android：2.3及以上
