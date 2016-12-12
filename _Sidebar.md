@@ -32,7 +32,4 @@
 * [[Assets资源目录视频播放|AssetsVideoPlay]]
 * [[精准seek|AccurateSeek]]
 
-## 方案推荐
-* [[so库的选择|chooseNativeLibrary]]
-
 ## [[FAQ|FAQ]]
