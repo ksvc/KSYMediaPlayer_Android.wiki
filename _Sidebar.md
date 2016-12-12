@@ -31,6 +31,6 @@
 * [[视频反交错|VodSurppotDeinterlace]]
 * [[Assets资源目录视频播放|AssetsVideoPlay]]
 * [[精准seek|AccurateSeek]]
-* [[so的选择|chooseNativeLibrary]]
+* [[so库的选择|chooseNativeLibrary]]
 
 ## [[FAQ|FAQ]]
