@@ -24,6 +24,6 @@ public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoList
 2. KSYMediaPlayer + SurfaceView(硬解): 目前暂不支持旋转   
 3. KSYTextureView: 如果使用此种方式用户无需处理```MEDIA_INFO_VIDEO_ROTATION_CHANGED```事件，内部会自动处理，但用户层仍可收到此事件。
 4. KSYVideoView(软解): 如果使用此种方式用户也无需处理```MEDIA_INFO_VIDEO_ROTATION_CHANGED```事件，内部会自动处理，但用户层仍可收到此事件。
-5. KSYVideoView(软解): 目前暂不支持旋转  
+5. KSYVideoView(硬解): 目前暂不支持旋转  
 
 
