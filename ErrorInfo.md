@@ -1,5 +1,5 @@
 ### Android播放器常见错误说明  
-在android播放器使用过程中经常会出现一些错误，当出现错误后会回调```public boolean onError(IMediaPlayer mp, int what, int extra)```方法，其中**what**的值为播放的错误号
+在android播放器使用过程中有时会出现一些错误，当出现错误后会回调调用层注册的```public boolean onError(IMediaPlayer mp, int what, int extra)```方法，其中**what**的值为播放的错误号
 (错误号含义详见[here](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KsyMediaPlayerConstants#error%E7%B1%BB%E5%9E%8B)),**extra**的值为扩展信息号(为0或HTTP返回值)    
 经常有用户反馈不是很了解出现错误的含义以出现这些错误的原因，所以这里将常见的错误触发条件及原因进行总结以及说明，具体如下所示:    
 
