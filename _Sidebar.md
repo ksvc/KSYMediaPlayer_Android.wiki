@@ -16,21 +16,26 @@
 ## 播放控件
 * [[KSYTextureView|KSYTextureView]]
 
-## 特色功能说明
+## 功能说明
+#### 基本功能
 * [[reload|reload]]
-* [[静音|mute]]
 * [[重连|reconnectAndRestart]]
-* [[直播追赶|bufferTimeMax]]
+* [[音量调节|PlayerVolume]]
 * [[视频拉伸|scaleVideo]]
 * [[视频旋转|rotate]]
 * [[视频镜像|PlayerMirror]]
 * [[视频截图|screenShot]]
-* [[硬解|hardwareDecode]]
+* [[视频硬解|hardwareDecode]]
 * [[超时阈值|timeout]]
-* [[原始视频数据|rawVideoData]]
 * [[视频格式探测与视频缩略图|androidProbeMediaInfo]]
-* [[视频反交错|VodSurppotDeinterlace]]
 * [[Assets资源目录视频播放|AssetsVideoPlay]]
+* [[原始视频数据|rawVideoData]]
+
+#### 直播特色功能
+* [[直播延迟控制功能|bufferTimeMax]]
+
+#### 点播特色功能
+* [[视频反交错|VodSurppotDeinterlace]]
 * [[精准seek|AccurateSeek]]
 
 ## [[FAQ|FAQ]]
