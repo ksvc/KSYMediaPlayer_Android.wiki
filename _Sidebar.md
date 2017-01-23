@@ -36,6 +36,7 @@
 
 #### 点播特色功能
 * [[视频反交错|VodSurppotDeinterlace]]
-* [[精准seek|AccurateSeek]]
+* [[精准Seek|AccurateSeek]]
+* [[缓存内Seek|SeekInCache]]
 
 ## [[FAQ|FAQ]]
