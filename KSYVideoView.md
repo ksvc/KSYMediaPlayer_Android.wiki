@@ -17,8 +17,7 @@ Android：2.3及以上
     <com.ksyun.media.player.KSYVideoView
         android:id="@+id/ksy_videoview"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        tools:targetApi="ice_cream_sandwich"/>
+        android:layout_height="match_parent"/>
 ```
 KSYVideoView的调用接口与KSYMediaPlayer的调用方式相同,具体可参考[KSYMediaPlayer接口调用方式](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYMediaPlayerBasicExample),下面我们对KSYVideoView的主要调用点进行说明:
 
@@ -89,7 +88,6 @@ KSYVideoView的调用接口与KSYMediaPlayer的调用方式相同,具体可参�
         //重新设置播放参数
         mVideoView.setBufferTimeMax(2.0f);
         mVideoView.setTimeout(5, 30);
-        mVideoView.setRotateDegree(90);
         //......
         //(其它参数设置)
         //......
