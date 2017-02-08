@@ -15,6 +15,7 @@
 
 ## 播放控件
 * [[KSYTextureView|KSYTextureView]]
+* [[KSYVideoView|KSYVideoView]]
 
 ## 功能说明
 #### 基本功能
