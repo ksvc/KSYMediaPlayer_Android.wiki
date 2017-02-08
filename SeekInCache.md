@@ -34,7 +34,7 @@
 /**
  * 快进快退
  * @param msec 目标时间点,单位:毫秒
- * @param accurate 是否进行精准seek(目前只支持软解);accurate=false等同于public void seekTo(long msec);
+ * @param accurate 是否进行精准seek;accurate=false等同于public void seekTo(long msec);
  * @throws IllegalStateException
  */
  public void seekTo(long msec, boolean accurate);
