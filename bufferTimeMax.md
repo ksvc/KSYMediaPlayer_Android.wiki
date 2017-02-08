@@ -28,13 +28,8 @@ v1.5.3及以后版本: 该接口可设置的最小值为 0.5(s)
 
 #### 策略调整
 v1.7.2版本之后对于直播播放缓存策略进行了如下调整:   
-```
-setBufferSize
-setBufferTimeMax
-```
-无法同时生效以最后的设置为准,所以请注意调用顺序。    
-* 当```setBufferSize```最后调用生效后会将默认的buffer time最大值调整为3600秒，当缓冲数据达到设置的buffer size或者3600秒缓冲停止    
-* 当```setBufferTimeMax```最后调用生效后会将默认的buffer size最大值调整为100M ，当缓冲数据达到设置的buffer time或者100M缓冲停止       
+直播播放请调用```setBufferTimeMax```设置，不要再调用```setBufferSize```进行设置
+* ```setBufferSize```调用后会将之前的```setBufferTimeMax```设置修改影响追赶处理    
 * 若用户没有调用```setBufferSize```和```setBufferTimeMax```则直播播放默认按时间方式缓冲数据，默认值为2s达到此阈值触发追赶。
 
 
