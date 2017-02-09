@@ -1,5 +1,5 @@
 ### KSYTextureView简介
-**KSYTextureView**继承了TextureView并对KSYMediaPlayer进行封装，接口与KSYMediaPlayer保持一致，但将**setSurface和setDisplay**两个接口去除，其相关逻辑已移至KSYTextureView内部处理，用户无需再做处理。   
+**KSYTextureView**封装了TextureView与KSYMediaPlayer，接口与KSYMediaPlayer保持一致，但将**setSurface和setDisplay**两个接口去除，其相关逻辑已移至KSYTextureView内部处理，用户无需再做处理。   
 **KSYTextureView**在软解或硬解的情况下均可使用，并支持在硬解情况下前后台切换不黑屏或花屏、切后台音频播放、旋转、缩放、截图等功能   
 在**KSYTextureView**实现了```TextureView.SurfaceTextureListener```并在初始化时设置了对应的监听器，不建议用户再设置SurfaceTextureListener   
 需要注意的是在前后台切换时需调用相关接口，具体可见文档的 **[前后台切换](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView#%E5%89%8D%E5%90%8E%E5%8F%B0%E5%88%87%E6%8D%A2)** 这一节内容
@@ -8,6 +8,19 @@ v1.5.4及以上版本。
 
 ### Android版本要求
 Android 4.1(API Level 16)及以上
+
+### KSYVideoView vs KSYTextureView
+KSYTextureView与KSYVideoView的功能点对比如下所示，在使用**硬解**时KSYTextureView有很大优势   
+如果用户对于Android系统版本并不敏感并且倾向于使用硬解，推荐使用[KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView)
+
+|    功能    | KSYVideoView |  KSYTextureView |
+|:----------:|:-----------:|:----------------:|
+| 系统版本要求| 2.3 (API Level 9) | 4.1 (API Level 16) |
+|  硬解旋转 |  NO  | YES |
+|  硬解缩放 |  NO  | YES |
+|  硬解截图 |  NO  | YES |
+| 硬解播放镜像 |  NO  | YES |
+| 硬解前后台切换是否黑屏|  YES  |  NO  |
 
 ### 注意事项
 #### 分享处理
