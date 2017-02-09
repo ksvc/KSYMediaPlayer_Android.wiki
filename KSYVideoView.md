@@ -1,15 +1,28 @@
 ### KSYVideoView简介
-**KSYVideoView**继承了SurfaceView并对KSYMediaPlayer进行封装，接口与KSYMediaPlayer保持一致，但将**setSurface和setDisplay**两个接口去除，其相关逻辑已移至KSYVideoView内部处理，用户无需再做处理。
+**KSYVideoView**封装了SurfaceView与KSYMediaPlayer，接口与KSYMediaPlayer保持一致，但将**setSurface和setDisplay**两个接口去除，其相关逻辑已移至KSYVideoView内部处理，用户无需再做处理。
    
 **KSYVideoView**在软解或硬解的情况下均可使用，但硬解暂不支持旋转、镜像、截屏操作(硬解强烈建议使用[KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView))   
 
-**KSYVideoView**继承了```SurfaceHolder.Callback```并在内部初始化时设置了对应的监听器，用户无需再设置SurfaceHolder.Callback监听
+**KSYVideoView**实现了```SurfaceHolder.Callback```并在内部初始化时设置了对应的监听器，用户无需再设置SurfaceHolder.Callback监听
 
 ### 版本要求
 v1.6.7及以上版本。
 
 ### Android版本要求
 Android：2.3及以上
+
+### KSYVideoView vs KSYTextureView
+KSYTextureView与KSYVideoView的功能点对比如下所示，在使用**硬解**时KSYTextureView有很大优势   
+如果用户对于Android系统版本并不敏感并且倾向于使用硬解，推荐使用[KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView)
+
+|    功能    | KSYVideoView |  KSYTextureView |
+|:----------:|:-----------:|:----------------:|
+| 系统版本要求| 2.3 (API Level 9) | 4.1 (API Level 16) |
+|  硬解旋转 |  NO  | YES |
+|  硬解缩放 |  NO  | YES |
+|  硬解截图 |  NO  | YES |
+| 硬解播放镜像 |  NO  | YES |
+| 硬解前后台切换是否黑屏|  YES  |  NO  |
 
 ### 基本用法
 首先需在你的布局中添加**KSYVideoView**
@@ -116,13 +129,6 @@ KSYVideoView的调用接口与KSYMediaPlayer的调用方式相同,具体可参�
     void setDisplay(SurfaceHolder sh)
     void setSurfaceTexture(SurfaceTexture surfTexture);
 ```
-
-###其它
-####KSYVideoView VS KSYTextureView
-KSYTextureView相比于KSYVideoView在硬解时能够很好的支持旋转、缩放、截屏、镜像等功能。功能性上KSYTextureView要优于KSYVideoView，KSYVideoView采用硬解播放只能支持缩放功能，但KSYTextureView对android系统版本要求要高一些。随着高版本Android系统覆盖机型越来越多这个影响也随之逐渐减小，所以目前KSYVideoView只是作为KSYTextureView在android低版本上的补充。我们更建议使用KSYTextureView。
-
-
-
 
 
 
