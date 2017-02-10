@@ -42,3 +42,4 @@
 * [[缓冲策略|VodBuffering]]
 
 ## [[FAQ|FAQ]]
+* [[m3u8直播卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
