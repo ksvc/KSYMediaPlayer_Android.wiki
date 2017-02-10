@@ -7,6 +7,8 @@ KSYMediaPlayer player = KSYMediaPlayer.Builder(mContext).build();
 player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT);
 // 裁剪模式
 player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
+// 拉伸模式(1.7.2及以上版本)  
+player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALEING_MODE_SCALE_TO_FILL);
 ```
 调用时机：    
 1. onPrepared回调时   
