@@ -11,7 +11,7 @@ KSY MediaPlayer Android SDK是金山云推出的Android平台上的软件开发�
 - [x] 支持软解和[MediaCodec硬解](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/hardwareDecode)
 - [x] 支持[视频旋转(0/90/180/270度)](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/rotate)
 - [x] 支持[播放截图](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/screenShot)
-- [x] 支持[视频画面缩放模式](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/scaleVideo)
+- [x] 支持[多种视频画面填充模式](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/scaleVideo)
 - [x] 支持获取本地[视频信息与视频缩略图](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/androidProbeMediaInfo)
 - [x] 支持获取[视频原始数据](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/rawVideoData)
 - [x] 直播[播放镜像](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/PlayerMirror)
