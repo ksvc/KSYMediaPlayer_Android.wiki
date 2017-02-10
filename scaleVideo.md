@@ -1,5 +1,5 @@
 ### 软解
-播放器类KSYMediaPlayer提供接口 **[setVideoScalingMode](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#setVideoScalingMode(int))**，可以设置视频伸缩模式
+播放器类KSYMediaPlayer提供接口 **[setVideoScalingMode](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#setVideoScalingMode(int))**，可以设置视频填充模式
 ```
 KSYMediaPlayer player = KSYMediaPlayer.Builder(mContext).build();
 
