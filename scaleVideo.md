@@ -1,5 +1,21 @@
 ### 软解
 播放器类KSYMediaPlayer提供接口 **[setVideoScalingMode](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#setVideoScalingMode(int))**，可以设置视频画面填充方式
+```java
+/**
+ * 填充模式，视频宽高比例与手机频幕宽高比例不一致时，使用此模式视频播放会有黑边
+ */
+public int VIDEO_SCALING_MODE_SCALE_TO_FIT;
+/**
+ * 裁剪模式，视频宽高比例与手机频幕宽高比例不一致时，使用此模式视频播放会有裁剪
+ */
+public int VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING;
+/**
+ * 版本要求：SDK v1.7.2及以上
+ * 全屏模式，视频宽高比例与手机频幕宽高比例不一致时，使用此模式视频播放会有画面拉伸
+ */
+public int VIDEO_SCALING_MODE_NOSCALE_TO_FIT;
+```
+基本调用示例
 ```
 KSYMediaPlayer player = KSYMediaPlayer.Builder(mContext).build();
 
@@ -7,7 +23,7 @@ KSYMediaPlayer player = KSYMediaPlayer.Builder(mContext).build();
 player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT);
 // 裁剪模式
 player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
-// 拉伸模式(1.7.2及以上版本)  
+// 全屏模式(1.7.2及以上版本)  
 player.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_NOSCALE_TO_FIT);
 ```
 调用时机：    
@@ -43,13 +59,10 @@ mVideoSurfaceView = (KSYTextureView) findViewById(R.id.player_surface);
 private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.OnPreparedListener() {
         @Override
         public void onPrepared(IMediaPlayer mp) {
-            if (ksyMediaPlayer != null) {
-                if(mVideoSurfaceView != null)
-                {
+            if (mVideoSurfaceView != null) {
                     mVideoSurfaceView.setVideoScalingMode(KSYMediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
-                }
 
-                ksyMediaPlayer.start();
+                mVideoSurfaceView.start();
             }
 }
 ```
