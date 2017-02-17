@@ -31,6 +31,7 @@
 * [[视频格式探测与视频缩略图|androidProbeMediaInfo]]
 * [[Assets资源目录视频播放|AssetsVideoPlay]]
 * [[原始视频数据|rawVideoData]]
+* [[原始音频数据|rawAudioData]]
 
 #### 直播特色功能
 * [[直播延迟控制功能|bufferTimeMax]]
