@@ -1,8 +1,8 @@
 ##带转角度视频显示处理规则
-###此文档仅适用于1.7.0及1.7.1版本, 从1.7.2版本开始逻辑进行了优化,用户无需再进行此处处理
+###此文档仅适用于1.7.0及1.7.1版本
 
 对于某些带有旋转角度的视频，在播放开始前会触发```onInfo```中的```MEDIA_INFO_VIDEO_ROTATION_CHANGED```事件。对于采用不同的播放方式，处理方式略有不同，具体如下:       
-1. KSYMediaPlayer + SurfaceView(软解)，这种用法在收到```MEDIA_INFO_VIDEO_ROTATION_CHANGED```后需要用户主动设置播放旋转方向   
+1. KSYMediaPlayer + SurfaceView(软解)，这种用法在收到```MEDIA_INFO_VIDEO_ROTATION_CHANGED```后需要用户主动设置播放旋转方向, 此方式只适用于1.7.0及1.7.1版本，从1.7.2及之后版本此逻辑进行了优化用户无需再处理```MEDIA_INFO_VIDEO_ROTATION_CHANGED```事件，程序内部自动进行角度旋转   
 ```java
 public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoListener() {
         @Override
