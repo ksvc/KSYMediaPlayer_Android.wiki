@@ -30,6 +30,7 @@
 * [[超时阈值|timeout]]
 * [[视频格式探测与视频缩略图|androidProbeMediaInfo]]
 * [[Assets资源目录视频播放|AssetsVideoPlay]]
+* [[Headers|PlayerHttpHeader]]
 * [[原始视频数据|rawVideoData]]
 * [[原始音频数据|rawAudioData]]
 
