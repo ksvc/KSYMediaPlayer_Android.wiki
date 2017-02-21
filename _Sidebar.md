@@ -44,4 +44,5 @@
 * [[点播缓存策略|PlayerBufferingMode]]
 
 ## [[FAQ|FAQ]]
+* [[License和版本|license]]
 * [[m3u8直播卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
