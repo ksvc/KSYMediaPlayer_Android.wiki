@@ -1,5 +1,5 @@
 ### reload重载播放资源
-只能在播放过程中使用，如果finish或者主动reset后需要继续使用该实例，需要使用reset。
+只能在播放过程中使用，如果finish或者主动[stop](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#stop())后需要继续使用该实例，需要使用[reset](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#reset())。
 #### 最新接口
 ```java
 // v1.4.7 or later
