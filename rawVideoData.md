@@ -1,5 +1,6 @@
-### 获取视频数据
+### 获取视频原始数据
 该方式暂时只在**软解**的情况下生效
+
 #### 基本设置
 ##### 视频数据格式
 必须在调用 **prepareAsync** 之前设置
@@ -9,7 +10,10 @@ ksyMediaPlayer.setOption(KSYMediaPlayer.OPT_CATEGORY_PLAYER, "overlay-format", K
 上述代码是将输出的视频数据格式设置为 **RGBA8888**
 
 ##### 缓存管理
-开发者需申请相应的缓存，并交予播放器，播放器方可将视频数据交予开发者
+开发者需申请相应的缓存，并交予播放器，播放器方可将视频数据交予开发者。
+
+> 初始化buffer时，需要根据视频的宽高值计算，视频宽高数据需要在OnPrepared后才是有效数据。
+
 ```java
 ByteBuffer rawBuffer[] = new ByteBuffer[5]; // 5 is just an example.
 for(int index=0; index<rawBuffer.length; index++)
