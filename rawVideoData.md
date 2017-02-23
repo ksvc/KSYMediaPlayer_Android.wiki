@@ -14,6 +14,7 @@ ksyMediaPlayer.setOption(KSYMediaPlayer.OPT_CATEGORY_PLAYER, "overlay-format", K
 ByteBuffer rawBuffer[] = new ByteBuffer[5]; // 5 is just an example.
 for(int index=0; index<rawBuffer.length; index++)
 {
+        //注意请在播放初始化之后(比如OnPrepared)再创建buffer否则mVideoWidth，mVideoHeight为0无法创建成功
 	rawBuffer[index] = ByteBuffer.allocate(mVideoWidth * mVideoHeight * 4); // make sure buffer Not smaller than video resolution
 	ksyMediaPlayer.addVideoRawBuffer(rawBuffer[index].array());
 }
