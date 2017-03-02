@@ -12,6 +12,7 @@ public void setBufferTimeMax(float bufferTimeSecond)
 ```java
 /**
  * @param size 播放器缓存数据可占用内存的最大值，单位:MB, 默认值:15MB
+ * 此接口在1.7.3及以上版本设置范围为0～100MB，默认值不变仍为15MB
  */
 public void setBufferSize(int size)
 ```
