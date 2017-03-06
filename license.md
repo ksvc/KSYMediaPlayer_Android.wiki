@@ -12,3 +12,4 @@ More detailed information aboud KSYMediaPlayer SDK is included in [LICENSE](http
 |ffmpeg|LGPL 2.1 or later|3.1|
 |openssl|BSD-Style License|1.0.2j|
 |libyuv|BSD-Style License|1487|
+|libspeex|BSD-Style License|1.2.0
