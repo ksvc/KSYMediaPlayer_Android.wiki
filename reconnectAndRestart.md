@@ -48,6 +48,7 @@ ksyMediaPlayer = null;
 ksyMediaPlayer = KSYMediaPlayer.Builder(mContext).build();
 ksyMediaPlayer.setDataSource(mUrl);
 ksyMediaPlayer.prepareAsync();
+ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重新设置SurfaceHolder，播放器才能渲染
 
 // 在onPrepared回调里
 ksyMediaPlayer.start()
