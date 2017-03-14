@@ -45,12 +45,13 @@ private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.O
         mVideoHeight = mKsyMediaPlayer.getVideoHeight();
         
         initVideoRawData(); // 初始化输出视频原始数据相关
+        mKsyMediaPlayer.start();
     }
 };
 
 private KSYMediaPlayer.OnVideoRawDataListener() mVideoRawDataListener = new KSYMediaPlayer.OnVideoRawDataListener(){
     @Override
-    public void onVideoRawDataAvailable(IMediaPlayer mp, byte[] buf, int size, int width, int height, int format, long timeStamp) {
+    public void onVideoRawDataAvailable(IMediaPlayer mp, byte[] buf, int size, int width, int height, int format, long timeStampMS) {
         //You can handle it in another thread, but never forget calling addVideoRawBuffer after it is done
 
         // 使用含有视频原始数据的 buf
