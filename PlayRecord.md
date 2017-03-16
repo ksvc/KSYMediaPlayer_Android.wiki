@@ -181,23 +181,27 @@
         }
    });
 ```
-编码参数设置
+编码参数设置“[详见](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params#2-v4x%E5%8F%82%E6%95%B0%E8%A1%A8)”
 ```java
 private void setAudioParams() {
+    //设置audio filter冲采样参数
     mAudioResampleFilter.setOutFormat(new AudioBufFormat(AVConst.AV_SAMPLE_FMT_S16,
             mAudioSampleRate, mAudioChannels));
 }
 
 private void setRecordingParams() {
+    //设置视频编码参数
     VideoEncodeFormat videoEncodeFormat = new VideoEncodeFormat(mVideoCodecId,
              mTargetWidth, mTargetHeight, mInitVideoBitrate);
     videoEncodeFormat.setFramerate(mTargetFps);
     videoEncodeFormat.setIframeinterval(mIFrameInterval);
     videoEncodeFormat.setScene(mEncodeScene);
     videoEncodeFormat.setProfile(mEncodeProfile);
+    //demo中使用的是YV12所以此处需要设置
     videoEncodeFormat.setPixFmt(ImgBufFormat.FMT_YV12);
     mVideoEncoder.configure(videoEncodeFormat);
 
+    //设置音频编码参数
     AudioEncodeFormat audioEncodeFormat = new AudioEncodeFormat(AudioEncodeFormat.MIME_AAC,
             AVConst.AV_SAMPLE_FMT_S16, mAudioSampleRate, mAudioChannels, mAudioBitrate);
     mAudioEncoderMgt.setEncodeFormat(audioEncodeFormat);
