@@ -49,3 +49,39 @@ Tracker模式提供了类KSYTrackerRouterInfo记录某个节点的信息
   * 监听到此消息后，应调用stop方法结束探测
 
 ### 六、调用示例
+```java
+// 网络探测信息监听器
+private KSYNetworkDetector.OnNetworkDetectionEventListener mListener = new KSYNetworkDetector.OnNetworkDetectionEventListener() {
+    @Override
+    public void onNetworkDetectInfo(int what, int extra, double value) {
+        switch (what) {
+            case KSYNetworkDetector.KSY_NETWORK_DETECTION_EVENT_ONCE_DONE:
+                // 每做完一次PING操作会有此回调，告知这是第几次网络探测，当次探测耗时，单位为毫秒
+                Log.d(TAG, "Current Detect Count:"+extra+", time cost:"+value+" ms");
+                break;
+            case KSYNetworkDetector.KSY_NETWORK_DETECTION_EVENT_FINISH:
+                ArrayList<KSYTrackerRouterInfo> outcomes = KSYNetworkDetector.getInstance().getTrackerDetectResult();
+                // 处理网络探测结果
+                break;
+            case KSYNetworkDetector.KSY_NETWORK_DETECTION_EVENT_ERROR:
+                // 网络探测出错，停止
+                KSYNetworkDetector.getInstance().stop();
+                break;
+        }
+    }
+};
+
+// 创建Tracker网络探测器，探测方式只能为PING方式
+int ret = KSYNetworkDetector.getInstance().open(KSYNetworkDetector.KSY_NETWORK_DETECTOR_TYPE_TRACKER);
+if (ret < 0)
+   return;
+
+// 获取当前网络探测配置，此步骤不是必须
+KSYNetworkTrackerConfig currentConfig = KSYNetworkDetector.getInstance().getTrackerConfig();
+currentConfig.setTimeout(10);
+// ...
+
+// 该方法第二个参数可传null，表示使用默认配置
+KSYNetworkDetector.getInstance().start("www.baidu.com", currentConfig);
+
+```
