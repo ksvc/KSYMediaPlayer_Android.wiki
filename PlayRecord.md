@@ -207,7 +207,88 @@ private void setRecordingParams() {
     mAudioEncoderMgt.setEncodeFormat(audioEncodeFormat);
 }
 ```
+编码初始化完成后，还需要处理重要的一步就是对播放器输出的视频数据和音频数据进行编码处理。具体如下所示：
+```java
+@Override
+public void onVideoRawDataAvailable(IMediaPlayer iMediaPlayer, byte[] bytes, int size, int width, int height, int format, long pts) {
+    if (iMediaPlayer == null)
+        return ;
 
+    if (mStarted) {
+        if (mVideoFormat == null) {
+            mVideoFormat = new ImgBufFormat(ImgBufFormat.FMT_YV12, width, height, 0);
+            mVideoSrcPin.onFormatChanged(mVideoFormat);
+        }
+
+        if (mVideoOutBuffer == null || mVideoOutBuffer.capacity() < size) {
+            mVideoOutBuffer = ByteBuffer.allocateDirect(size);
+            mVideoOutBuffer.order(ByteOrder.nativeOrder());
+        }
+        mVideoOutBuffer.clear();
+        mVideoOutBuffer.put(bytes, 0, size);
+        mVideoOutBuffer.flip();
+
+        ImgBufFrame frame = new ImgBufFrame(mVideoFormat, mVideoOutBuffer, pts);
+        if (mVideoSrcPin.isConnected()) {
+            mVideoSrcPin.onFrameAvailable(frame);
+         }
+     }
+     KSYMediaPlayer ksyMediaPlayer = (KSYMediaPlayer)iMediaPlayer;
+     ksyMediaPlayer.addVideoRawBuffer(bytes);
+}
+
+    @Override
+    public void onAudioPCMAvailable(IMediaPlayer iMediaPlayer, ByteBuffer byteBuffer, long timestamp, int channels, int samplerate, int samplefmt) {
+        if (iMediaPlayer == null)
+            return ;
+
+        if (!mStarted)
+            return;
+
+        if (mAudioFormat == null) {
+            mAudioFormat = new AudioBufFormat(samplefmt, samplerate, channels);
+            mAudioSrcPin.onFormatChanged(mAudioFormat);
+        }
+        if (byteBuffer == null) {
+            return;
+        }
+
+        ByteBuffer pcmBuffer = byteBuffer;
+        int msBufferSize = 1 * samplerate * channels * 2 / 1000;//1 ms
+        int len = byteBuffer.limit();
+        audioBufferSize += len;
+        long bufferTime = audioBufferSize / msBufferSize;
+        //Log.e("onAudioPCMAvailable", "audio bufferd " + bufferTime + " ms");
+
+        if (!gotFirstAudioBuffer) {
+            firstAudioBufferTime = System.nanoTime() / 1000 / 1000;
+            gotFirstAudioBuffer = true;
+        }
+
+        if (mAudioBuffer == null || mAudioBuffer.capacity() < len) {
+            mAudioBuffer = ByteBuffer.allocateDirect( len * 20 );
+            mAudioBuffer.order(ByteOrder.nativeOrder());
+            mAudioBuffer.clear();
+        }
+        mAudioBuffer.put(byteBuffer);
+
+        if (frameNum >= 7) {
+            mAudioBuffer.flip();
+            pcmBuffer = mAudioBuffer;
+            //Log.e("onAudioPCMAvailable", "pts: " + pts);
+            AudioBufFrame frame = new AudioBufFrame(mAudioFormat, pcmBuffer, timestamp);
+            if (mAudioSrcPin.isConnected()) {
+                mAudioSrcPin.onFrameAvailable(frame);
+            }
+
+            frameNum = 0;
+            mAudioBuffer.clear();
+        } else {
+            frameNum++;
+        }
+
+    }
+```
 
 
 
