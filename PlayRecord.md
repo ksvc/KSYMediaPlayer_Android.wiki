@@ -64,7 +64,145 @@
 至此播放端的初始化工作基本完成，在视频开播后调用playerRecord的```startRecord(String savepath) ```函数设置存储文件路径名称启动录制。调用playerRecord的```stopRecord```即可在制定位置找到录制的视频文件。
 
 #### 录制逻辑
+具体的录制逻辑主要在[KSYPlayerRecord.java](https://github.com/ksvc/KSYLive_Android/blob/master/KSYLiveDemo/app/src/main/java/com/ksyun/live/demo/player/record/KSYPlayerRecord.java)和[PlayerCapture.java](https://github.com/ksvc/KSYLive_Android/blob/master/KSYLiveDemo/app/src/main/java/com/ksyun/live/demo/player/record/PlayerCapture.java)中，具体处理逻辑如下所示：    
 
+编码器初始化
+```java
+ mPlayerCapture = new PlayerCapture(mContext);
+ //创建音频filter
+ mAudioResampleFilter = new AudioResampleFilter();
+
+ //创建 encoder
+ mVideoEncoder = new AVCodecVideoEncoder();
+ mAudioEncoderMgt = new AudioEncoderMgt();
+ 
+ //音频数据输入于音频filter进行通道建联
+ mPlayerCapture.getAudioSrcPin().connect(mAudioResampleFilter.getSinkPin());
+ //音频filter于音频编码器进行通道建联
+ mAudioResampleFilter.getSrcPin().connect(mAudioEncoderMgt.getSinkPin());
+ //视频数据输入于视频编码器进行通道建联
+ mPlayerCapture.getVideoSrcPin().connect(mVideoEncoder.mSinkPin);
+ 
+ //创建FilePublisher负责封装及文件存储
+ mFilePublisher = new FilePublisher();
+ //decoder与FilePublisher进行通道建联
+ mAudioEncoderMgt.getSrcPin().connect(mFilePublisher.getAudioSink());
+ mVideoEncoder.mSrcPin.connect(mFilePublisher.getVideoSink());
+
+ // set listeners
+ Encoder.EncoderListener encoderListener = new Encoder.EncoderListener() {
+       @Override
+       public void onError(Encoder encoder, int err) {
+           if (err != 0) {
+               //stopRecord();
+           }
+
+           boolean isVideo = true;
+           if (encoder instanceof MediaCodecAudioEncoder ||
+                   encoder instanceof AVCodecAudioEncoder) {
+               isVideo = false;
+           }
+
+           int what;
+           switch (err) {
+                case Encoder.ENCODER_ERROR_UNSUPPORTED:
+                    what = isVideo ?
+                        StreamerConstants.KSY_STREAMER_VIDEO_ENCODER_ERROR_UNSUPPORTED :
+                        StreamerConstants.KSY_STREAMER_AUDIO_ENCODER_ERROR_UNSUPPORTED;
+                break;
+                case Encoder.ENCODER_ERROR_UNKNOWN:
+                default:
+                    what = isVideo ?
+                        StreamerConstants.KSY_STREAMER_VIDEO_ENCODER_ERROR_UNKNOWN :
+                        StreamerConstants.KSY_STREAMER_AUDIO_ENCODER_ERROR_UNKNOWN;
+                break;
+           }
+           if (mOnErrorListener != null) {
+                mOnErrorListener.onError(what, 0, 0);
+           }
+      }
+ };
+ mVideoEncoder.setEncoderListener(encoderListener);
+ mAudioEncoderMgt.setEncoderListener(encoderListener);
+
+ mFilePublisher.setPubListener(new Publisher.PubListener() {
+      @Override
+      public void onInfo(int type, long msg) {
+           switch (type) {
+              case FilePublisher.INFO_OPENED:
+                   //start audio encoder first
+                   if (!mAudioEncoderMgt.getEncoder().isEncoding()) {
+                       mAudioEncoderMgt.getEncoder().start();
+                   }
+                   if (mOnInfoListener != null) {
+                       mOnInfoListener.onInfo(
+                           StreamerConstants.KSY_STREAMER_OPEN_STREAM_SUCCESS, 0, 0);
+                   }
+                   break;
+               case FilePublisher.INFO_AUDIO_HEADER_GOT:
+                   if (!mIsAudioOnly) {
+                       // start video encoder after audio header got
+                       if (!mVideoEncoder.isEncoding()) {
+                            mVideoEncoder.start();
+                       }
+                       mVideoEncoder.forceKeyFrame();
+                   }
+                   break;
+                default:
+                   break;
+            }
+      }
+
+      @Override
+      public void onError(int err, long msg) {
+           Log.e(TAG, "FilePublisher err=" + err);
+           if (err != 0) {
+                stopRecord();
+           }
+           if (mOnErrorListener != null) {
+                int status;
+                switch (err) {
+                    case FilePublisher.FILE_PUBLISHER_ERROR_OPEN_FAILED:
+                        status = StreamerConstants.KSY_STREAMER_FILE_PUBLISHER_OPEN_FAILED;
+                    break;
+                    case FilePublisher.FILE_PUBLISHER_ERROR_WRITE_FAILED:
+                        status = StreamerConstants.KSY_STREAMER_FILE_PUBLISHER_WRITE_FAILED;
+                    break;
+                    case FilePublisher.FILE_PUBLISHER_ERROR_CLOSE_FAILED:
+                        status = StreamerConstants.KSY_STREAMER_FILE_PUBLISHER_CLOSE_FAILED;
+                    break;
+                    default:
+                        status = StreamerConstants.KSY_STREAMER_FILE_PUBLISHER_ERROR_UNKNOWN;
+                    break;
+                }
+                mOnErrorListener.onError(status, (int) msg, 0);
+            }
+            //do not need to restart
+        }
+   });
+```
+编码参数设置
+```java
+private void setAudioParams() {
+    mAudioResampleFilter.setOutFormat(new AudioBufFormat(AVConst.AV_SAMPLE_FMT_S16,
+            mAudioSampleRate, mAudioChannels));
+}
+
+private void setRecordingParams() {
+    VideoEncodeFormat videoEncodeFormat = new VideoEncodeFormat(mVideoCodecId,
+             mTargetWidth, mTargetHeight, mInitVideoBitrate);
+    videoEncodeFormat.setFramerate(mTargetFps);
+    videoEncodeFormat.setIframeinterval(mIFrameInterval);
+    videoEncodeFormat.setScene(mEncodeScene);
+    videoEncodeFormat.setProfile(mEncodeProfile);
+    videoEncodeFormat.setPixFmt(ImgBufFormat.FMT_YV12);
+    mVideoEncoder.configure(videoEncodeFormat);
+
+    AudioEncodeFormat audioEncodeFormat = new AudioEncodeFormat(AudioEncodeFormat.MIME_AAC,
+            AVConst.AV_SAMPLE_FMT_S16, mAudioSampleRate, mAudioChannels, mAudioBitrate);
+    mAudioEncoderMgt.setEncodeFormat(audioEncodeFormat);
+}
+```
 
 
 
