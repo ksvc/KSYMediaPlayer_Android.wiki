@@ -237,57 +237,55 @@ public void onVideoRawDataAvailable(IMediaPlayer iMediaPlayer, byte[] bytes, int
      ksyMediaPlayer.addVideoRawBuffer(bytes);
 }
 
-    @Override
-    public void onAudioPCMAvailable(IMediaPlayer iMediaPlayer, ByteBuffer byteBuffer, long timestamp, int channels, int samplerate, int samplefmt) {
-        if (iMediaPlayer == null)
-            return ;
+@Override
+public void onAudioPCMAvailable(IMediaPlayer iMediaPlayer, ByteBuffer byteBuffer, long timestamp, int channels, int samplerate, int samplefmt) {
+    if (iMediaPlayer == null)
+        return ;
 
-        if (!mStarted)
-            return;
+    if (!mStarted)
+        return;
 
-        if (mAudioFormat == null) {
-            mAudioFormat = new AudioBufFormat(samplefmt, samplerate, channels);
-            mAudioSrcPin.onFormatChanged(mAudioFormat);
-        }
-        if (byteBuffer == null) {
-            return;
-        }
-
-        ByteBuffer pcmBuffer = byteBuffer;
-        int msBufferSize = 1 * samplerate * channels * 2 / 1000;//1 ms
-        int len = byteBuffer.limit();
-        audioBufferSize += len;
-        long bufferTime = audioBufferSize / msBufferSize;
-        //Log.e("onAudioPCMAvailable", "audio bufferd " + bufferTime + " ms");
-
-        if (!gotFirstAudioBuffer) {
-            firstAudioBufferTime = System.nanoTime() / 1000 / 1000;
-            gotFirstAudioBuffer = true;
-        }
-
-        if (mAudioBuffer == null || mAudioBuffer.capacity() < len) {
-            mAudioBuffer = ByteBuffer.allocateDirect( len * 20 );
-            mAudioBuffer.order(ByteOrder.nativeOrder());
-            mAudioBuffer.clear();
-        }
-        mAudioBuffer.put(byteBuffer);
-
-        if (frameNum >= 7) {
-            mAudioBuffer.flip();
-            pcmBuffer = mAudioBuffer;
-            //Log.e("onAudioPCMAvailable", "pts: " + pts);
-            AudioBufFrame frame = new AudioBufFrame(mAudioFormat, pcmBuffer, timestamp);
-            if (mAudioSrcPin.isConnected()) {
-                mAudioSrcPin.onFrameAvailable(frame);
-            }
-
-            frameNum = 0;
-            mAudioBuffer.clear();
-        } else {
-            frameNum++;
-        }
-
+    if (mAudioFormat == null) {
+        mAudioFormat = new AudioBufFormat(samplefmt, samplerate, channels);
+        mAudioSrcPin.onFormatChanged(mAudioFormat);
     }
+    if (byteBuffer == null) {
+        return;
+    }
+
+    ByteBuffer pcmBuffer = byteBuffer;
+    int msBufferSize = 1 * samplerate * channels * 2 / 1000;//1 ms
+    int len = byteBuffer.limit();
+    audioBufferSize += len;
+    long bufferTime = audioBufferSize / msBufferSize;
+       
+    if (!gotFirstAudioBuffer) {
+        firstAudioBufferTime = System.nanoTime() / 1000 / 1000;
+        gotFirstAudioBuffer = true;
+    }
+
+    if (mAudioBuffer == null || mAudioBuffer.capacity() < len) {
+        mAudioBuffer = ByteBuffer.allocateDirect( len * 20 );
+        mAudioBuffer.order(ByteOrder.nativeOrder());
+        mAudioBuffer.clear();
+    }
+    mAudioBuffer.put(byteBuffer);
+    //音频数据攒够一定量再送给编码器
+    if (frameNum >= 7) {
+        mAudioBuffer.flip();
+        pcmBuffer = mAudioBuffer;
+
+        AudioBufFrame frame = new AudioBufFrame(mAudioFormat, pcmBuffer, timestamp);
+        if (mAudioSrcPin.isConnected()) {
+            mAudioSrcPin.onFrameAvailable(frame);
+        }
+
+        frameNum = 0;
+        mAudioBuffer.clear();
+    } else {
+        frameNum++;
+    }
+}
 ```
 
 
