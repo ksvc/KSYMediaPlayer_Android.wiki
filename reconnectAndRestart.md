@@ -14,12 +14,13 @@
 在播放新的视频时，部分用户希望清除屏幕内容，屏幕变为黑屏   
 可以使用播放器提供的**reset**接口，具体例子如下所示：
 ```java
-SurfaceHolder mSurfaceHolder; // 在SurfaceChanged时保存SurfaceHolder
+Surface mSurface;
 
 ksyMediaPlayer.reset();
 ksyMediaPlayer.setDataSource(mUrl);
 ksyMediaPlayer.prepareAsync();
-ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重新设置SurfaceHolder，播放器才能渲染
+
+ksyMediaPlayer.setSurface(mSurface); // 非常重要，reset之后需重新设置Surface，播放器才能渲染
 
 // 在onPrepared回调里
 ksyMediaPlayer.start()
@@ -27,19 +28,21 @@ ksyMediaPlayer.start()
 #### 不清屏
 部分用户只是重连，不需要清屏，可以使用播放器提供的**softReset**接口，例子如下所示：
 ```java
-SurfaceHolder mSurfaceHolder; // 在SurfaceChanged时保存SurfaceHolder
+Surface mSurface;
 
 ksyMediaPlayer.softReset();
 
 ksyMediaPlayer.setDataSource(mUrl);
 ksyMediaPlayer.prepareAsync();
-ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重新设置SurfaceHolder，播放器才能渲染
+
+ksyMediaPlayer.setSurface(mSurface); // 非常重要，reset之后需重新设置Surface，播放器才能渲染
 
 // 在onPrepared回调里
 ksyMediaPlayer.start()
 ```
 3.播放新的视频
 ```
+Surface mSurface;
 // 释放播放器
 ksyMediaPlayer.release();
 ksyMediaPlayer = null;
@@ -48,7 +51,7 @@ ksyMediaPlayer = null;
 ksyMediaPlayer = KSYMediaPlayer.Builder(mContext).build();
 ksyMediaPlayer.setDataSource(mUrl);
 ksyMediaPlayer.prepareAsync();
-ksyMediaPlayer.setDisplay(mSurfaceHolder); // 非常重要，reset之后需重新设置SurfaceHolder，播放器才能渲染
+ksyMediaPlayer.setSurface(mSurface); // 非常重要，reset之后需重新设置Surface，播放器才能渲染
 
 // 在onPrepared回调里
 ksyMediaPlayer.start()
