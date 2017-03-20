@@ -71,6 +71,9 @@ private KSYNetworkDetector.OnNetworkDetectionEventListener mListener = new KSYNe
     }
 };
 
+// 设置监听器
+KSYNetworkDetector.getInstance().setOnNetworkDetectionEventListener(mListener);
+
 // 创建Tracker网络探测器，探测方式只能为PING方式
 int ret = KSYNetworkDetector.getInstance().open(KSYNetworkDetector.KSY_NETWORK_DETECTOR_TYPE_TRACKER);
 if (ret < 0)
