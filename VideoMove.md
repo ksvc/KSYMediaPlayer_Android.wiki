@@ -33,6 +33,6 @@ ksyMediaPlayer.moveVideo(10, -100);
 ### 注意事项
 1. 移动位置是累加的，即每次移动是从当前位置移动指定的偏移到新的位置，所以传入相对偏移即可；    
 2. 若存在setVideoOffset调用，则调用moveVideo无效；    
-3. 视频画面宽横向小于KSYTextureView控件的宽度则横向无法拖动，同理小于KSYTextureView的宽度则纵向无法拖动；    
+3. 视频画面宽横向小于KSYTextureView控件的宽度则横向无法拖动，同理小于KSYTextureView的高度则纵向无法拖动；    
 
 
