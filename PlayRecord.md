@@ -6,7 +6,7 @@
 
 ### 录播逻辑
 #### 播放端调用
-如[TextureVideoActivity.java](https://github.com/ksvc/KSYLive_Android/blob/master/KSYLiveDemo/app/src/main/java/com/ksyun/live/demo/player/activity/TextureVideoActivity.java)所示在创建好播放器后，创建```playerRecord```对象
+如[PlayRecordActivity.java](https://github.com/ksvc/KSYLive_Android/blob/master/KSYLiveDemo/app/src/main/java/com/ksyun/live/demo/player/activity/PlayRecordActivity.java)所示在创建好播放器后，创建```playerRecord```对象
 ```java
  //创建playerRecord对象用于进行具体的录制工作
  playerRecord = new KSYPlayerRecord(this);
