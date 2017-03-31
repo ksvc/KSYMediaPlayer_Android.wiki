@@ -1,7 +1,7 @@
 ## 播放缩放功能
 
 ### 版本要求
-Android播放SDK v1.8.1及以上
+Android播放SDK v1.8.0及以上
 
 ### 接口定义
 目前只支持KSYTextureView控件
