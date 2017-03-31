@@ -22,6 +22,8 @@
 * [[重连|reconnectAndRestart]]
 * [[音量调节|PlayerVolume]]
 * [[视频拉伸|scaleVideo]]
+* [[视频缩放|VideoScale]]
+* [[视频移动|VideoMove]]
 * [[视频旋转|rotate]]
 * [[视频镜像|PlayerMirror]]
 * [[视频截图|screenShot]]
