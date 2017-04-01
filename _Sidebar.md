@@ -44,6 +44,10 @@
 * [[缓存内Seek|SeekInCache]]
 * [[点播缓存策略|PlayerBufferingMode]]
 
+#### 高级功能
+* [[悬浮窗播放|FloatingVideoPlaying]]
+
+
 ## [[FAQ|FAQ]]
 * [[License和版本|license]]
 * [[m3u8直播卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
