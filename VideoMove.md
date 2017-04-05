@@ -18,7 +18,7 @@ Android播放SDK v1.8.0及以上
 ```
 
 ### 使用场景
-在视频画面显示之后调用均可
+在视频画面显示之后调用均可(用法详见[TextureVodActivity.java](https://github.com/ksvc/KSYMediaPlayer_Android/blob/master/KsyunPlayerDemo/app/src/main/java/com/ksyun/player/demo/activity/TextureVodActivity.java))
 
 ### 使用示例
 使用KSYTextureView
@@ -33,6 +33,7 @@ ksyMediaPlayer.moveVideo(10, -100);
 ### 注意事项
 1. 移动位置是累加的，即每次移动是从当前位置移动指定的偏移到新的位置，所以传入相对偏移即可；    
 2. 若存在setVideoOffset调用，则调用moveVideo无效；    
-3. 视频画面宽横向小于KSYTextureView控件的宽度则横向无法拖动，同理小于KSYTextureView的高度则纵向无法拖动；    
+3. 暂不支持于镜像功能(setMirror)同时使用;    
+4. 视频画面宽横向小于KSYTextureView控件的宽度则横向无法拖动，同理小于KSYTextureView的高度则纵向无法拖动；    
 
 
