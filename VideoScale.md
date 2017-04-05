@@ -18,7 +18,7 @@ Android播放SDK v1.8.0及以上
 ```
 
 ### 使用场景
-在视频画面显示之后调用均可，常用于手势双指缩放视频画面场景
+在视频画面显示之后调用均可，常用于手势双指缩放视频画面场景(用法详见[TextureVodActivity.java](https://github.com/ksvc/KSYMediaPlayer_Android/blob/master/KsyunPlayerDemo/app/src/main/java/com/ksyun/player/demo/activity/TextureVodActivity.java))
 
 ### 使用示例
 使用KSYTextureView
@@ -31,5 +31,6 @@ ksyMediaPlayer.setVideoScaleRatio(0.5f, mScreenWidth/2,  mScreenHeight/2);
 ```
 
 ### 注意事项
-1. 如果有调用setVideoOffset进行偏移设置，则setVideoScaleRatio调用无效；     
-2. 如果视频缩放后的宽度小于控件宽度则横向以控件中心点为中心进行缩放，纵向也是同样方式
+1. 如果有调用setVideoOffset进行偏移设置，则setVideoScaleRatio调用无效;    
+2. 暂不支持于镜像功能(setMirror)同时使用;    
+3. 如果视频缩放后的宽度小于控件宽度则横向以控件中心点为中心进行缩放，纵向也是同样方式;
