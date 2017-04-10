@@ -47,5 +47,5 @@
 KSYMediaPlayer ksyMediaPlayer;
 long seekPosition = 100 * 1000; // seek至视频第100s
 
-ksyMediaPlayer.seetTo(seekPosition, true);
+ksyMediaPlayer.seekTo(seekPosition, true);
 ```
