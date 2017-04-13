@@ -35,7 +35,7 @@ sourceList.add(2, "http://test123.com/2.mp4");
 // 是否设置Header根据自身需求决定
 Map<String, String> headers = new HashMap<>();
 
-heasers.put("Referer", "http://test123.com");
+headers.put("Referer", "http://test123.com");
 try {
     mKsyTextureView.setDataSource(sourceList, headers);
     mKsyTextureView.prepareAsync();
@@ -46,3 +46,9 @@ try {
 
 ### 5. 注意事项
 由于需要依次解析所有分片的格式信息，建议播放list形式的url时，使用setTimeout方法将prepare超时时间设置长一些。
+例如，假设有N个分片，每个分片的prepare的超时阈值为t，则setTimeout设置的prepare超时阈值为 N*t
+
+### 6. 相关错误码
+|	变量名         |  数值  | 	含义  		|
+|:-------------------:|:------:|:------------------------:|
+|MEDAI_ERROR_INVALID_URL|-10019|1.无效的URL 2.获取每个分片流信息时超过设置的prepare超时阈值|
