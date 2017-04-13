@@ -9,14 +9,41 @@
 探测视频信息: v1.4.4 及以上   
 获取缩略图: v1.5.3 及以上
 
+### 接口定义
+SDK版本 v1.4.4 ~ v1.8.0
+```java
+/**
+ * 版本要求:v1.4.4
+ * 探测一个多媒体文件,获取其流信息
+ * @param url 多媒体文件地址
+ * @param timeout 超时阈值，单位为秒
+ */
+public void probeMediaInfo(String url, int timeout, Map<String, String> headers, boolean accelerate)
+```
+版本v1.9.0及以上
+```java
+/**
+ * 版本要求:v1.9.0
+ * 探测一个多媒体文件,获取其流信息
+ * @param url 多媒体文件地址
+ * @param timeout 超时阈值，单位为秒
+ * @param headers 请求时需添加的header
+ * @param accelerate 是否加速
+ */
+public void probeMediaInfo(String url, int timeout, Map<String, String> headers, boolean accelerate)
+```
+
 ### 基本示例
 支持多线程同时探测多个视频
 ```java
 KSYProbeMediaInfo probeMediaInfo = new KSYProbeMediaInfo();
 String url = "rtmp://live.hkstv.hk.lxdns.com/live/hks";
 int probeTimeOutSecond = 10; // 超时阈值，单位为秒
+// http请求的头
+Map<String, String> headers = new HashMap<>();
+headers.put("Referer", "http://www.test.com");
 // 探测视频信息
-probeMediaInfo.probeMediaInfo(url, probeTimeOutSecond);
+probeMediaInfo.probeMediaInfo(url, probeTimeOutSecond, headers, true);
 
 Log.e(TAG, "Media format:"+probeMediaInfo.getMediaFormat().toString()+", bitrate:"+probeMediaInfo.getMediaBitrate() +", video stream count:"+probeMediaInfo.getVideoStreamCount() + ", audio stream count:"+probeMediaInfo.getAudioStreamCount());
 
