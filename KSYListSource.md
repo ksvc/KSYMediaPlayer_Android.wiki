@@ -26,16 +26,23 @@ public void setDataSource(List<String> sourceList, Map<String, String> headers)
 ### 4. 调用示例
 ```java
 KSYTextureView mKsyTextureView;
+int mTimeoutForOneSeg = 1; // 每个分片的prepare超时阈值，此处以 1s 为例
 // 组装播放地址
 ArrayList<String> sourceList = new ArrayList<>();
 
 sourceList.add(0, "http://test123.com/0.mp4");
 sourceList.add(1, "http://test123.com/1.mp4");
 sourceList.add(2, "http://test123.com/2.mp4");
+...
+
 // 是否设置Header根据自身需求决定
 Map<String, String> headers = new HashMap<>();
 
 headers.put("Referer", "http://test123.com");
+// 设置prepare超时阈值，分片较多时需设置较大的prepare超时阈值
+int prepareTimeout = sourceList.size() * mTimeoutForOneSeg；
+mKsyTextureView.setTimeout(prepareTimeout, 30);
+
 try {
     mKsyTextureView.setDataSource(sourceList, headers);
     mKsyTextureView.prepareAsync();
