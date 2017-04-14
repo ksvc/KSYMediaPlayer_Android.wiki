@@ -53,7 +53,8 @@ try {
 
 ### 5. 注意事项
 由于需要依次解析所有分片的格式信息，建议播放list形式的url时，使用setTimeout方法将prepare超时时间设置长一些。
-例如，假设有N个分片，每个分片的prepare的超时阈值为t，则setTimeout设置的prepare超时阈值为 N*t
+例如，假设有N个分片，每个分片的prepare的超时阈值为t，则setTimeout设置的prepare超时阈值为 N*t   
+超时设置含义及接口可[参见Wiki](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/timeout)
 
 ### 6. 相关错误码
 |	变量名         |  数值  | 	含义  		|
