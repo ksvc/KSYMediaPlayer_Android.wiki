@@ -44,7 +44,7 @@
 * [[精准Seek|AccurateSeek]]
 * [[缓存内Seek|SeekInCache]]
 * [[点播缓存策略|PlayerBufferingMode]]
-* [[分片视频播放|KSYListSource]]
+* [[分片视频(List Urls)播放|KSYListSource]]
 
 #### 高级功能
 * [[网络探测|NetworkDetector]]
