@@ -1,4 +1,12 @@
 ## 播放器音量调节
+[KSYMediaPlayer][KSYMediaPlayer]提供的音量调节是逻辑层面的，不影响手机物理音量。
+
+### 举个栗子
+
+比如当前手机物理音量是50%，通过[setVolume][setVolume]调整为0，此时通过[KSYMediaPlayer][KSYMediaPlayer]播放为静音，切换至其他视频/音频播放器，仍然按50%手机音量输出。
+
+同时针对视频源音量较小的情况，可以通过[setVolume][setVolume]放大音量，最大可以达到两倍音量。
+
 ### 接口定义
 音量默认值为1.0f   
 参数设置为0.0f时，播放静音
@@ -26,3 +34,5 @@ KSYTextureView mVideoView;
 mVideoView.setVolume(1.0f, 1.0f);
 ```
 
+[KSYMediaPlayer]:https://github.com/ksvc/KSYMediaPlayer_Android
+[setVolume]:https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#setVolume(float,float)
