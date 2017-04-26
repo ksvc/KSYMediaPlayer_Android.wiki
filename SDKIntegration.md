@@ -1,30 +1,55 @@
 #### 系统要求
 * 最低支持Android系统版本：2.3
-* 支持CPU架构：armv5/armv7a/arm64/x86/x86_64
+* 支持的体系结构：armv5/armv7a/arm64/x86/x86_64
+
+#### 体系结构选择
+本SDK提供了对Android 5种体系架构的支持，但实际并不需要将其全部集成至APP, 徒增APP的size   
+当前手机主流为``armeabi-v7a``和``arm64-v8a``, 且``armeabi-v7a``的库可在``arm64-v8a``的机器上运行, 建议集成``armeabi-v7a``的库即可   
+   
+需要注意的是, 如若APP已经集成其它SDK某个体系结构的动态库时, 则必须集成播放SDK对应体系结构的动态库，例如:   
+APP已集成其它SDK的``arm64-v8a``的动态库，则也必须集成本播放SDK的``arm64-v8a``的动态库，否则在``arm64-v8a``的手机使用本播放SDK播放视频时会崩溃   
+   
+使用Android Studio开发, 建议在build.gradle里配置``abiFilters``, 指定APP使用的ABI, 具体请见后续的示例
 
 #### 配置工程
-首先需将SDK的资源引入至开发工程中，**目标路径**如下：
-```
-{project_path}/libs/libksyplayer.jar 
-{project_path}/libs/libksystat.jar
-{project_path}/libs/armeabi-v7a/libksyplayer.so
-{project_path}/libs/arm64-v8a/libksyplayer.so
-{project_path}/libs/x86/libksyplayer.so
-```
-> armv7a的库可在arm64的架构下运行，用户可考虑只使用armv7a的库，且能减小APK的大小   
-> 如若只使用armv7a的库，则不能有文件夹:arm64-v8a
+推荐使用Google官方的Android IDE: Android Studio, [下载地址](https://developer.android.com/studio/index.html)   
+下面以demo的 ``build.gradle``为例, 介绍在集成SDK时的注意事项
+```java
+apply plugin: 'com.android.application'
 
-#### 配置gradle(可选)
-此节内容适合使用`Android Studio`作为开发环境的用户。
-在引入SDK的资源后，须在工程的`build.gradle`中添加如下内容：
-```
+android {
+    compileSdkVersion 24
+    buildToolsVersion '25.0.0'
+
+    defaultConfig {
+        applicationId "com.ksyun.player.demo"
+        minSdkVersion 16
+        targetSdkVersion 22
+        versionCode 1
+        versionName "1.0"
+        // 此处很重要，指定APP只使用 armeabi-v7a和arm64-v8a的库
+        ndk {
+            abiFilters "armeabi-v7a","arm64-v8a"
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    sourceSets.main {
+        jniLibs.srcDirs 'src/main/libs' // 动态库和jar的存放路径
+        jni.srcDirs = [] // This prevents the auto generation of Android.mk
+    }
+}
+
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile fileTree(include: '*/so', dir: 'libs/armeabi-v7a')
-    compile fileTree(include: '*/so', dir: 'libs/arm64-v8a')
-    compile fileTree(include: '*/so', dir: 'libs/x86')
+    compile files('src/main/libs/libksyplayer.jar')
+    compile files('src/main/libs/libksystat.jar')
 }
 ```
+
 #### 混淆
 请不要混淆SDK提供的jar包，在混淆配置中可添加如下语句
 ```
