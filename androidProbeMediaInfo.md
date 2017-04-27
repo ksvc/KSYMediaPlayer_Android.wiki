@@ -18,7 +18,7 @@ SDK版本 v1.4.4 ~ v1.8.0
  * @param url 多媒体文件地址
  * @param timeout 超时阈值，单位为秒
  */
-public void probeMediaInfo(String url, int timeout, Map<String, String> headers, boolean accelerate)
+public void probeMediaInfo(String url, int timeout)
 ```
 版本v1.9.0及以上
 ```java
