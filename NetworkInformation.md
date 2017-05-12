@@ -7,8 +7,37 @@
  */
 public String getServerAddress()
 ```
+### 首帧时间(首屏时间)
+对于直播，首帧时间是一个非常重要的指标，``首帧时间``一般是指点击直播间封面进入直播房间到第一帧视频渲染到屏幕的耗时   
+除去直播界面UI的初始化所需时间，下面将介绍如何使用播放SDK计算``播放器``渲染第一帧视频所需的耗时
+```java
+long prepareStartTime = 0l; // 调用prepareAsync的时间点
+long firsrVideoFrameRenderingTime = 0l; // 首帧时间
+
+KSYTextureView mKsyTextureView;
+// 记录调用prepareAsync时的时间点
+prepareStartTime = System.currentTimeMillis();
+mKsyTextureView.prepareAsync();
+
+// ...
+
+public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoListener() {
+        @Override
+        public boolean onInfo(IMediaPlayer iMediaPlayer, int i, int i1) {
+            switch (i) {
+                case KSYMediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START:
+                    Toast.makeText(mContext, "Video Rendering Start", Toast.LENGTH_SHORT).show();
+                    // 第一帧视频已渲染，计算当前时间点与调用prepareAsync()时间点的差值即为  首帧时间
+                    firsrVideoFrameRenderingTime = System.currentTimeMillis() - prepareStartTime;
+                    break;
+            }
+        }
+        return false;
+};
+```
 
 ### 网络相关信息
+前一节简述了如何计算``首帧时间``, 本节内容会更进一步描述播放器渲染第一帧视频耗时的具体情况   
 在播放HTTP视频时，SDK提供**DNS解析耗时**、**链接建立耗时**和**首个数据包耗时**三个数据   
 获取方式如下所示   
 
