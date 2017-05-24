@@ -1,15 +1,18 @@
-### KSYTextureView简介
+## KSYTextureView简介
 **KSYTextureView**封装了TextureView与KSYMediaPlayer，接口与KSYMediaPlayer保持一致，但将**setSurface和setDisplay**两个接口去除，其相关逻辑已移至KSYTextureView内部处理，用户无需再做处理。   
 **KSYTextureView**在软解或硬解的情况下均可使用，并支持在硬解情况下前后台切换不黑屏或花屏、切后台音频播放、旋转、缩放、截图等功能   
 在**KSYTextureView**实现了```TextureView.SurfaceTextureListener```并在初始化时设置了对应的监听器，不建议用户再设置SurfaceTextureListener   
 需要注意的是在前后台切换时需调用相关接口，具体可见文档的 **[前后台切换](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView#%E5%89%8D%E5%90%8E%E5%8F%B0%E5%88%87%E6%8D%A2)** 这一节内容
-### 版本要求
-v1.5.4及以上版本。
+### 1. 版本
+#### 1.1 播放SDK版本说明
 
-### Android版本要求
-Android 4.1(API Level 16)及以上
+v1.5.4及以上版本支持[KSYTextureView][KSYTextureView]
 
-### KSYVideoView vs KSYTextureView
+#### 1.2 Android版本要求
+
+[KSYTextureView][KSYTextureView]需要Android 4.1(API Level 16)及以上
+
+### 2. KSYVideoView vs KSYTextureView
 KSYTextureView与KSYVideoView的功能点对比如下所示，在使用**硬解**时KSYTextureView有很大优势   
 如果用户对于Android系统版本并不敏感并且倾向于使用硬解，推荐使用[KSYTextureView](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView)
 
@@ -22,8 +25,8 @@ KSYTextureView与KSYVideoView的功能点对比如下所示，在使用**硬解*
 | 硬解播放镜像 |  NO  | YES |
 | 硬解前后台切换是否黑屏|  YES  |  NO  |
 
-### 注意事项
-#### 分享处理
+### 3. 注意事项
+#### 3.1 分享处理
 > 版本要求: v1.6.1及以上
 
 在播放界面将视频分享至微信、QQ时，在**分享前**需调用``setComeBackFromShare(boolean comeBackFromShare)``方法，参数comeBackFromShare为true表示要做视频分享。   
@@ -51,7 +54,7 @@ KSYTextureView与KSYVideoView的功能点对比如下所示，在使用**硬解*
    });
 ```
 
-### 基本用法
+#### 3.2 基本用法
 首先需在你的布局中添加**KSYTextureView**
 ```xml
     <com.ksyun.media.player.KSYTextureView
@@ -62,7 +65,7 @@ KSYTextureView与KSYVideoView的功能点对比如下所示，在使用**硬解*
 ```
 KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参考[KSYMediaPlayer接口调用方式](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYMediaPlayerBasicExample),下面我们对KSYTextureView的主要调用点进行说明:
 
-#### 初始化
+#### 3.3 初始化
 ```java
     public class VideoPlayerActivity extends Activity{
         protected void onCreate(Bundle savedInstanceState) {
@@ -91,7 +94,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
         }
     }
 ```
-#### 开始播放
+#### 3.4 开始播放
 播放器内部完成初始化后会调用OnPreparedListener的onPrepared。所以需要在开始播放之前设置所需的缩放模式，然后调用start开始播放。经过此步之后应该可以在设备上看到你所播放的视频。
 ```java
     private IMediaPlayer.OnPreparedListener mOnPreparedListener = new IMediaPlayer.OnPreparedListener() {
@@ -106,7 +109,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
         }
     }
 ```
-#### 停止播放
+#### 3.5 停止播放
 当不想再继续播放时，需要调用stop来停止播放
 ```java
     private View.OnClickListener mStopButton = new View.OnClickListener() {
@@ -118,7 +121,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
         ｝
     ｝
 ```
-#### 播放新视频
+#### 3.6 播放新视频
 在开始新的播放之前需要调用reset对播放器进行重置，然后再开始新的播放。需要注意的是reset后之前设置的播放参数都会被重置，所以reset后需要重新设置播放参数。对于播放新的视频建议使用这种方式，如果通过reload方式切换新的视频由于分辨率与原视频不同在切换过程中会出现短暂拉伸情况。
 ```java
     if (mVideoView != null){
@@ -139,7 +142,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
     }
 ```
 
-#### 前后台切换
+#### 3.7 前后台切换
 在播放过程中进行前后台切换时需要调用相应的接口：切后台调runInBackground，切回前台调runInForeground。在v1.6.1之后runInForeground的行为由原来的切回前台直接播放调整为若调用runInBackground时设置为音频后台播放(即参数设为true)，则切回前台调用runInForeground后自动恢复播放状态。若调用runInBackground时设置参数为false，则切回前台调用runInForeground后播放仍处于暂停状态，需要用户手动调用播放start启动播放。
 ```java
     @Override
@@ -161,7 +164,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
 ```
 在其它非前后的操作中，如果也出现了硬解黑屏声音正常的问题，也可以通过在适当的位置调用这两个接口来解决；
 
-#### 播放释放
+#### 3.8 播放释放
 当不再进行播放且要离开所在Activity时，需要调用release将播放释放。注意此调用只有在不再进行播放且离开Activity时才能调用。如果只是停止此次播放以便播放新的视频请参看上面的"再次播放"说明。
 ```java
     private void videoPlayEnd() {
@@ -173,7 +176,7 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
 ```
 以上就是KSYTextureView的主要调用处理，具体的用法请参考demo的TextureVideoActivity.java文件中的调用。
 
-###KSYTextureView与KSYMediaPlayer接口对比
+### 4. KSYTextureView与KSYMediaPlayer接口对比
 相比于KSYMediaPlayer的接口KSYTextureView有如下改动：
 ####去掉接口:
 ```java
@@ -181,14 +184,14 @@ KSYTextureView的调用接口与KSYMediaPlayer的调用方式相同,具体可参
     void setDisplay(SurfaceHolder sh)
     void setSurfaceTexture(SurfaceTexture surfTexture);
 ```
-####新增接口:
+#### 4.1 新增接口:
 ```java
     void runInBackground(boolean audioPlay);//audioPlay:true后台音频继续播放 audioPlay:false停止所有播放
     void runInForeground();
 ```
 
 
-
+[KSYTextureView]:https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYTextureView
 
 
 
