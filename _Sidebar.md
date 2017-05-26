@@ -18,7 +18,7 @@
 
 ## 功能说明
 #### 基本功能
-* [[reload|reload]]
+* [[reload(视频源切换)|reload]]
 * [[重连|reconnectAndRestart]]
 * [[音量调节|PlayerVolume]]
 * [[视频拉伸|scaleVideo]]
