@@ -26,7 +26,7 @@ public void reload(String url, boolean flushBuffer)
  */
 public void reload(String url, boolean flushBuffer, KSYReloadMode reloadMode)
 ```
-####历史接口
+#### 历史接口
 ```java
 // v1.4.6 or earlier
 /**
@@ -74,6 +74,7 @@ ksyMediaPlayer.reload(url, KSYReloadMode.KSY_RELOAD_MODE_ACCURATE)
 ```
 
 ### 使用示例
+#### 使用reload接口
 ```java
 KSYMediaPlayer ksyMediaPlayer;
 
@@ -100,4 +101,24 @@ public IMediaPlayer.OnInfoListener mOnInfoListener = new IMediaPlayer.OnInfoList
         return false;
     }
 };
+```
+
+#### 使用reset接口
+```java
+KSYMediaPlayer ksyMediaPlayer;
+Surface mSurface;
+
+// 假设最初播放地址为mVideoUrl1
+String mVideoUrl1 = "http://test.rtmplive.com/live/test1.flv";
+String mVideoUrl2 = "http://test.rtmplive.com/live/test2.flv";
+
+ksyMediaPlayer.reset();
+
+ksyMediaPlayer.setDataSource(mVideoUrl2);
+ksyMediaPlayer.prepareAsync();
+
+ksyMediaPlayer.setSurface(mSurface); // 非常重要，reset之后需重新设置Surface，播放器才能渲染
+
+// 在onPrepared回调里
+ksyMediaPlayer.start()
 ```
