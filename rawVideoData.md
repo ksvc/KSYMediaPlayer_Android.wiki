@@ -28,6 +28,10 @@ public int alignWidth(int width, int align) {
 
 > 初始化buffer时，需要根据视频的宽高值计算，视频宽高数据需要在OnPrepared后才是有效数据。
 
+##### 特别提醒
+部分``MP4``视频自带有旋转信息，播放器在渲染时会根据该信息做出旋转，这会影响[getVideoWidth](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#getVideoWidth())和[getVideoHeight](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html#getVideoHeight())这两个接口的返回值，在该情况下这两个接口返回的值是 ``旋转`` 之后的视频宽高   
+而原视频视频数据的回调接口[onVideoRawDataAvailable](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.OnVideoRawDataListener.html)中的视频宽高是原始视频宽高
+
 假设开发者在某Activity实现获取视频原始数据的功能，可参考以下代码
 ```java
 private int mVideoWidth, mVideoHeight; // 原始视频宽高
