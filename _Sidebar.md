@@ -40,6 +40,7 @@
 
 #### 点播特色功能
 * [[循环播放|LoopPlay]]
+* [[倍速播放|PlaySpeed]]
 * [[视频反交错|VodSurppotDeinterlace]]
 * [[精准Seek|AccurateSeek]]
 * [[缓存内Seek|SeekInCache]]
