@@ -44,12 +44,21 @@ android {
     }
 }
 
+//新版本以支持jcenter仓库
+//dependencies {
+//    compile files('src/main/libs/libksyplayer.jar')
+//    compile files('src/main/libs/libksystat.jar')
+//}
+//引用jcenter库
 dependencies {
-    compile files('src/main/libs/libksyplayer.jar')
-    compile files('src/main/libs/libksystat.jar')
+    ...
+    compile 'com.ksyun.media:libksyplayer-java:1.9.2'
+    compile 'com.ksyun.media:libksyplayer-armv7a:1.9.2'
+    compile 'com.ksyun.media:libksyplayer-arm64:1.9.2'
+    ...
 }
 ```
-
+[jcenter使用](http://example.com/ "Title")
 #### 混淆
 请不要混淆SDK提供的jar包，在混淆配置中可添加如下语句
 ```
