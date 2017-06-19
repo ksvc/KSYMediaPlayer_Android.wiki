@@ -48,12 +48,21 @@ SDK提供了直播库与点播库，其区别可查看如下链接[https://githu
 此节内容适合使用`Android Studio`作为开发环境的用户。
 在引入SDK的资源后，须在工程的`build.gradle`中添加如下内容：
 ```
+//新版本直播库已支持jcenter
+//dependencies {
+//    compile files('src/main/libs/libksyplayer.jar')
+//    compile files('src/main/libs/libksystat.jar')
+//}
+//引用jcenter
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile fileTree(include: '*/so', dir: 'libs/armeabi-v7a')
-    compile fileTree(include: '*/so', dir: 'libs/arm64-v8a')
-    compile fileTree(include: '*/so', dir: 'libs/x86')
+    ...
+    compile 'com.ksyun.media:libksyplayer-java:1.9.2'
+    compile 'com.ksyun.media:libksyplayer-armv7a:1.9.2'
+    compile 'com.ksyun.media:libksyplayer-arm64:1.9.2'
+    ...
 }
+
+
 ```
 [新版本直播库已支持jcenter](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYPlayerJCenter)
 ### 混淆
