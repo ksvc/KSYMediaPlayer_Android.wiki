@@ -55,7 +55,7 @@ dependencies {
     compile fileTree(include: '*/so', dir: 'libs/x86')
 }
 ```
-
+[新版本已支持jcenter]()
 ### 混淆
 请不要混淆SDK提供的jar包，在混淆配置中可添加如下语句
 ```
