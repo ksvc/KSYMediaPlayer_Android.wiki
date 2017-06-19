@@ -13,12 +13,12 @@ dependencies {
 ```
 
 ### 说明
-libksyplayer-java提供了SDK的重要的类和接口，必须包含。SDK默认使用的是armv7a／arm64平台的库；
+libksyplayer-java提供了SDK的核心播放类、播放控件和接口，必须包含。   
+SDK推荐只使用armv7a／arm64平台的库   
 如果需要使用其他平台(armv5/x86/x86_64)的库，需要在build.gradle添加如下代码
 ```java
 dependencies {
     ...
-    compile 'com.ksyun.media:libksyplayer-java:1.9.2'
     compile 'com.ksyun.media:libksyplayer-armv5:1.9.2'
     compile 'com.ksyun.media:libksyplayer-x86:1.9.2'
     compile 'com.ksyun.media:libksyplayer-x86_64:1.9.2'
