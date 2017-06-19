@@ -58,7 +58,7 @@ dependencies {
     ...
 }
 ```
-[jcenter使用](http://example.com/ "Title")
+[如何引用jcenter](https://github.com/ksvc/KSYMediaPlayer_Android/wiki/KSYPlayerJCenter/ "Title")
 #### 混淆
 请不要混淆SDK提供的jar包，在混淆配置中可添加如下语句
 ```
