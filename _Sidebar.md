@@ -62,3 +62,5 @@
 * [[m3u8直播卡顿|https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd]]
 
 ## [[API接口速查|https://ksvc.github.io/KSYMediaPlayer_Android/docs/index.html]]
+## [联系我们](http://www.ksyun.com)
+[![金山云计算](wiki/images/qqgroup.jpg)](http://www.ksyun.com)
