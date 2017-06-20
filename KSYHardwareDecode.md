@@ -11,7 +11,10 @@
 
 ### 一. 硬解白名单
 ``硬解白名单``只提供了接口用于判断某机型是否支持硬解 H.264/AVC或H.265/HEVC 编码的视频
-##### 1. 基本接口
+##### 1. 版本要求
+播放SDK版本要求：v2.0.0及以上
+
+##### 2. 基本接口
 硬解白名单的核心类``KSYHardwareDecodeWhiteList``提供了初始化和推荐是否使用硬解的接口，此类是一个单例，具体接口可参见下述代码
 ```java
 // 白名单状态
@@ -59,7 +62,7 @@ public boolean supportHardwareDecodeH264()
 public boolean supportHardwareDecodeH265()
 ```
 
-##### 2. 使用示例
+##### 3. 使用示例
 需要强调的是硬解白名单初始化接口``init``会发起网络请求，与金山云的服务器通信，建议尽早调用
 ```java
 public class ExampleApplication extends Application
