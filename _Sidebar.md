@@ -2,6 +2,7 @@
 
 ## [[接口修改说明|ApiChangeLog]]
 ## 播放环节说明
+* [[Gradle引用播放SDK|KSYPlayerJCenter]]
 * [[集成SDK注意事项|SDKIntegration]]
 * [[KSYMediaPlayer基本调用示例|KSYMediaPlayerBasicExample]]
 * [[监听器|listeners]]
