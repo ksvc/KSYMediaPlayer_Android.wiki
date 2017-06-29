@@ -52,6 +52,7 @@
 * [[分片视频(List Urls)播放|KSYListSource]]
 
 #### 高级功能
+* [[硬解白名单|KSYHardwareDecode]]
 * [[网络探测|NetworkDetector]]
 * [[悬浮窗播放|FloatingVideoPlaying]]
 * [[可播放区间|KSYPlayableRanges]]
