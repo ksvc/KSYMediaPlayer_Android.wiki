@@ -13,8 +13,6 @@
 * [[基本信息|BasicInformation]]
 * [[网络相关信息|NetworkInformation]]
 * [[卡顿相关信息|VideoLagInfomation]]
-
-#### 其他
 * [[首屏时间|LaunchTimeCost]]
 
 ## 播放控件
