@@ -11,6 +11,7 @@
 ```java
 /**
  * 设置外挂字幕的路径，播放器会打开并解码外挂字幕
+ * 若已经打开过某外挂字幕，则会先关闭前一个外挂字幕，再打开当前字幕
  * @param path 外挂字幕路径
  */
 @Override
@@ -65,8 +66,78 @@ for (KSYTrackInfo info : trackInfos) {
 
 ```java
 /**
- *
+ * 开启某(视频、音频、字幕)流
+ * @param trackIndex 流索引
  */
-public void selectTrack(int track)
-public void deselectTrack(int track)
+public void selectTrack(int trackIndex)
+
+/**
+ * 关闭某(视频、音频、字幕)流
+ * @param trackIndex 流索引
+ */
+public void deselectTrack(int trackIndex)
+```
+
+#### 示例代码
+1. 添加/切换外挂字幕
+```java
+KSYTextureView mKsyTextureView;
+TextView mTimedText;//在屏幕显示字幕
+
+String externalSubtitlePath = "/mnt/sdcard/just_for_example.ass";
+String externalSubtitlePath2 = "/mnt/sdcard/just_for_example2.srt";
+// 设置字幕监听器
+mKsyTextureView.setOnTimedTextListener(new IMediaPlayer.OnTimedTextListener {
+    @Override
+    public void onTimedText(IMediaPlayer mp, String text) {
+        if (mTimedText != null)
+            mTimedText.setText(text);
+    }
+});
+// 添加外挂字幕
+mKsyTextureView.addTimedTextSource(externalSubtitlePath);
+
+// ...
+
+// 切换外挂字幕
+mKsyTextureView.addTimedTextSource(externalSubtitlePath2);
+```
+
+2. 关闭外挂字幕
+若视频有内嵌字幕，在关闭外挂字幕后，默认不会展示内嵌字幕
+```java
+KSYTextureView mKsyTextureView;
+// 获取当前流信息
+KSYTrackInfo[] trackInfos = mKsyTextureView.getTrackInfo();
+
+for (KSYTrackInfo info : trackInfos) {
+    switch(info.getTrackType()) {
+        case ITrackInfo.MEDIA_TRACK_TYPE_EXTERNAL_TIMEDTEXT:
+             mKsyTextureView.deselectTrack(info.getTrackIndex());
+             break;
+    }
+}
+```
+
+3. 外挂字幕切换至内嵌字幕
+```java
+KSYTextureView mKsyTextureView;
+int mInternalSubtitleIndex = -1;
+int mExternalSubtitleIndex = -1;
+// 获取当前流信息
+KSYTrackInfo[] trackInfos = mKsyTextureView.getTrackInfo();
+
+for (KSYTrackInfo info : trackInfos) {
+    switch(info.getTrackType()) {
+        case ITrackInfo.MEDIA_TRACK_TYPE_TIMEDTEXT:
+             mInternalSubtitleIndex = info.getTrackIndex();
+             break;
+        case ITrackInfo.MEDIA_TRACK_TYPE_EXTERNAL_TIMEDTEXT:
+             mExternalSubtitleIndex = info.getTrackIndex();
+             break;
+    }
+}
+// 务必请先关闭外挂字幕，再打开内嵌字幕
+mKsyTextureView.deselectTrack(mExternalSubtitleIndex);
+mKsyTextureView.selectTrack(mInternalSubtitleIndex);
 ```
