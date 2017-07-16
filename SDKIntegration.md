@@ -29,7 +29,7 @@ android {
         versionName "1.0"
         // 此处很重要，指定APP只使用 armeabi-v7a和arm64-v8a的库
         ndk {
-            abiFilters "armeabi-v7a","arm64-v8a"
+            abiFilters 'armeabi-v7a','arm64-v8a'
         }
     }
     buildTypes {
