@@ -42,6 +42,7 @@
 * [[直播延迟控制功能|bufferTimeMax]]
 
 #### 点播特色功能
+* [[字幕播放|KSYSubtitle]]
 * [[循环播放|LoopPlay]]
 * [[倍速播放|PlaySpeed]]
 * [[视频反交错|VodSurppotDeinterlace]]
