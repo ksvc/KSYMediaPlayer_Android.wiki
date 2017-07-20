@@ -15,9 +15,9 @@
 |      信息   |          直播         |             点播            |
 |:----------:|:---------------------:|:--------------------------:|
 |   流协议    | HLS, RTMP, HTTP, FILE |   HLS, RTMP, RTSP, HTTP, FILE |
-|   封装格式  | FLV, TS, MPEG, MOV, MP4, M4V, MP3, AAC, GIF, ASF, RM | FLV, TS, MPEG, MOV, MP4, M4V, MP3, AAC, GIF, ASF, RM, MKV, AVI, WEBM |
-| 视频编码格式 | H263, H264, H265, MPEG1, MPEG2, MPEG4, AVS, MJPEG, JPEG2000, GIF | H263, H264, H265, MPEG1, MPEG2, MPEG4, MJPEG, VC-1, WMV, RV40, PNG, JPEG, YUV, WEBP, TIFF, VP* |
-| 音频编码格式 | AAC, MP3, NELLYMOSER, AMRNB, AMRWB, WMV1, WMV2, WMV3| AAC, MP3, NELLYMOSER, AMRNB, AMRWB, WMV1, WMV2, WMV3, OGG, FLAC, DTS, COOK |
+|   封装格式  | FLV, TS, MPEG, MOV, MP4, M4V, MP3, AAC| FLV, TS, MPEG, MOV, MP4, M4V, MP3, AAC, GIF, ASF, RM, MKV, AVI, WEBM |
+| 视频编码格式 | H264, H265, MPEG4 | H263, H264, H265, MPEG1, MPEG2, MPEG4, MJPEG, VC-1, WMV, RV40, PNG, JPEG, YUV, WEBP, TIFF, VP* |
+| 音频编码格式 | AAC, MP3, NELLYMOSER, SPEEX| AAC, MP3, NELLYMOSER, AMRNB, AMRWB, WMV1, WMV2, WMV3, OGG, FLAC, DTS, COOK |
 
 下面以播放demo分别使用直播和点播的**armv7a**动态库为例，对比使用点播库对APK的大小影响   
 **单位: MB**
