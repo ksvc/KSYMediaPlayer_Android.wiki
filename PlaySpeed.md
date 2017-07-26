@@ -19,7 +19,7 @@ public void setSpeed(float speed)
  * @param speed 返回默认值
  * @return 当前播放速度
  */
-public float getSpeed(float speed)
+public float getSpeed()
 ```
 #### 使用示例
 ```java
