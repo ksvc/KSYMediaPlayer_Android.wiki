@@ -45,21 +45,21 @@ public void stop()
 视频编码配置类``VideoRecorderConfig``
 ```java
 /**
- * 设置视频编码码率
+ * 设置视频编码码率, 默认值为 800kbps
  *
  * @param bitrate 视频码率, 单位: bit
  */
 public void setVideoBitrate(int bitrate)
 
 /**
- * 设置视频编码帧率
+ * 设置视频编码帧率, 默认值为 15fps
  *
  * @param frameRate 视频码率, 单位:fps
  */
 public void setVideoEncodeFrameRate(int frameRate)
 
 /**
- * 设置视频编码关键帧间隔
+ * 设置视频编码关键帧间隔, 默认值为 3s
  *
  * @param second 视频关键帧间隔, 单位: 秒
  */
@@ -71,24 +71,76 @@ public void setKeyFrameIntervalSecond(int second)
 音频编码配置类``AudioRecorderConfig``相关接口
 ```java
 /**
- * 设置音频编码采样率
+ * 设置音频编码采样率, 默认值为 44100
  *
  * @param bitrate 音频编码采样率, 单位: Hz
  */
 public void setAudioSampleRate(int sampleRate)
 
 /**
- * 设置音频编码声道数
+ * 设置音频编码声道数, 默认值为 1
  *
  * @param channelCount 音频编码声道数
  */
 public void setAudioChannelCount(int channelCount)
 
 /**
- * 设置音频编码码率
+ * 设置音频编码码率, 默认值为 64kbps
  *
  * @param bitrate 音频码率, 单位: bit
  */
 public void setAudioBitrate(int bitrate)
 ```
+#### 3. 使用示例
+##### 3.1 使用KSYMediaPlayer
+```java
+KSYMediaPlayer mKsyMediaPlayer;
+KSYMediaRecorder mMediaRecorder;
+String outputPath = "/mnt/sdcard/output.mp4";
+VideoRecorderConfig videoConfig = new VideoRecorderConfig();
+AudioRecorderConfig audioConfig = new AudioRecorderConfig();
 
+mKsyMediaPlayer.setDataSource("http://xxx.xx.com/test.mp4");
+mKsyMediaPlayer.prepareAsync();
+
+// ...
+videoConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
+videoConfig.setVideoEncodeFrameRate(15); //帧率为 15fps
+videoConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
+
+audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
+audioConfig.setAudioChannelCount(1); // 声道数设置为 1
+audioConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
+
+mMediaRecorder = new KSYMediaRecoder(videoConfig, audioConfig, outputPath);
+mMediaRecorder.init(mKsyMediaPlayer); // 初始化
+mMediaRecorder.start(); // 开始录制
+// ...
+mMediaRecoder.stop(); // 结束录制
+```
+
+##### 3.2 使用KSYTextureView
+KSYTextureView mVideoView;
+KSYMediaRecorder mMediaRecorder;
+String outputPath = "/mnt/sdcard/output.mp4";
+VideoRecorderConfig videoConfig = new VideoRecorderConfig();
+AudioRecorderConfig audioConfig = new AudioRecorderConfig();
+
+mVideoView.setDataSource("http://xxx.xx.com/test.mp4");
+mVideoView.prepareAsync();
+
+// ...
+videoConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
+videoConfig.setVideoEncodeFrameRate(15); //帧率为 15fps
+videoConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
+
+audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
+audioConfig.setAudioChannelCount(1); // 声道数设置为 1
+audioConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
+
+mMediaRecorder = new KSYMediaRecoder(videoConfig, audioConfig, outputPath);
+mMediaRecorder.init(mVideoView.getMediaPlayer()); // 初始化
+mMediaRecorder.start(); // 开始录制
+// ...
+mMediaRecoder.stop(); // 结束录制
+```
