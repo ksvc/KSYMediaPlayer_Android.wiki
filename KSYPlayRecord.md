@@ -120,6 +120,7 @@ mMediaRecoder.stop(); // 结束录制
 ```
 
 ##### 3.2 使用KSYTextureView
+```java
 KSYTextureView mVideoView;
 KSYMediaRecorder mMediaRecorder;
 String outputPath = "/mnt/sdcard/output.mp4";
