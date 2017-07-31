@@ -84,7 +84,7 @@ for(KSYProbeMediaInfo.KSYProbeMediaData audio : audioArray)
  */
 public Bitmap getVideoThumbnailAtTime(String url, long seekTime, int width, int height)
 
-对于播放SDK v2.0.3及以上版本，获取视频缩略图的接口发送变化
+对于播放SDK v2.0.3及以上版本，获取视频缩略图的接口有变化
 /**
  * @brief 获取视频的缩略图，可设置缩略图的输出宽高以及所需缩略图的具体时间点
  *
