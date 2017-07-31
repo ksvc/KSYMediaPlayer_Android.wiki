@@ -83,6 +83,24 @@ for(KSYProbeMediaInfo.KSYProbeMediaData audio : audioArray)
  * @return 缩略图
  */
 public Bitmap getVideoThumbnailAtTime(String url, long seekTime, int width, int height)
+
+对于播放SDK v2.0.3及以上版本，获取视频缩略图的接口发送变化
+/**
+ * @brief 获取视频的缩略图，可设置缩略图的输出宽高以及所需缩略图的具体时间点
+ *
+ * @param url 视频地址
+ * @param seekTime 单位: 毫秒(MS)
+ *                 该值为0，则以视频首帧为缩略图
+ *                 若大于0，则会取离该时间点最近的一个关键帧为缩略图
+ *                 该值大于视频时长时，以视频首帧为缩略图
+ * @param width 输出缩略图的宽，具体含义可见后续例子
+ * @param height 输出缩略图的高，具体含义可见后续例子
+ * @param accurate 是否精准截图, TRUE为精准截图，反之则否
+ *
+ * @return 缩略图
+ */
+public Bitmap getVideoThumbnailAtTime(String url, long seekTime, int width, int height, boolean accurate)
+
 ```
 下面将结合具体例子展示该接口的使用方法
 ```java
