@@ -112,7 +112,7 @@ audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
 audioConfig.setAudioChannelCount(1); // 声道数设置为 1
 audioConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
 
-mMediaRecorder = new KSYMediaRecoder(videoConfig, audioConfig, outputPath);
+mMediaRecorder = new KSYMediaRecorder(videoConfig, audioConfig, outputPath);
 mMediaRecorder.init(mKsyMediaPlayer); // 初始化
 mMediaRecorder.start(); // 开始录制
 // ...
@@ -139,7 +139,7 @@ audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
 audioConfig.setAudioChannelCount(1); // 声道数设置为 1
 audioConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
 
-mMediaRecorder = new KSYMediaRecoder(videoConfig, audioConfig, outputPath);
+mMediaRecorder = new KSYMediaRecorder(videoConfig, audioConfig, outputPath);
 mMediaRecorder.init(mVideoView.getMediaPlayer()); // 初始化
 mMediaRecorder.start(); // 开始录制
 // ...
