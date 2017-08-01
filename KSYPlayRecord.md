@@ -101,7 +101,6 @@ mKsyMediaPlayer.prepareAsync();
 
 // ...
 videoConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
-videoConfig.setVideoEncodeFrameRate(15); //帧率为 15fps
 videoConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
 
 audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
@@ -128,7 +127,6 @@ mVideoView.prepareAsync();
 
 // ...
 videoConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
-videoConfig.setVideoEncodeFrameRate(15); //帧率为 15fps
 videoConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
 
 audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
