@@ -43,6 +43,9 @@ public void stop()
 ```
 ##### 2.2 视频编码配置类
 视频编码配置类``VideoRecorderConfig``
+
+> 视频编码的宽高及帧率与视频源相关，并没提供设置接口
+
 ```java
 /**
  * 设置视频编码码率, 默认值为 800kbps
@@ -50,13 +53,6 @@ public void stop()
  * @param bitrate 视频码率, 单位: bit
  */
 public void setVideoBitrate(int bitrate)
-
-/**
- * 设置视频编码帧率, 默认值为 15fps
- *
- * @param frameRate 视频码率, 单位:fps
- */
-public void setVideoEncodeFrameRate(int frameRate)
 
 /**
  * 设置视频编码关键帧间隔, 默认值为 3s
