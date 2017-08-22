@@ -1,13 +1,13 @@
 ### 直播库支持jcenter仓库管理
    为方便版本管理与代码集成，``直播库``已发布到jcenter公共仓库
 ### 代码示例
-   以使用播放SDK v1.9.2为例，在build.gradle文件添加如下代码
+   以使用播放SDK v2.0.4为例，在build.gradle文件添加如下代码
 ```java
 dependencies {
     ...
-    compile 'com.ksyun.media:libksyplayer-java:1.9.2'
-    compile 'com.ksyun.media:libksyplayer-armv7a:1.9.2'
-    compile 'com.ksyun.media:libksyplayer-arm64:1.9.2'
+    compile 'com.ksyun.media:libksyplayer-java:2.0.4'
+    compile 'com.ksyun.media:libksyplayer-armv7a:2.0.4'
+    compile 'com.ksyun.media:libksyplayer-arm64:2.0.4'
     ...
 }
 ```
@@ -19,9 +19,9 @@ SDK推荐只使用armv7a／arm64平台的库
 ```java
 dependencies {
     ...
-    compile 'com.ksyun.media:libksyplayer-armv5:1.9.2'
-    compile 'com.ksyun.media:libksyplayer-x86:1.9.2'
-    compile 'com.ksyun.media:libksyplayer-x86_64:1.9.2'
+    compile 'com.ksyun.media:libksyplayer-armv5:2.0.4'
+    compile 'com.ksyun.media:libksyplayer-x86:2.0.4'
+    compile 'com.ksyun.media:libksyplayer-x86_64:2.0.4'
     ...
 }
 ```
