@@ -3,8 +3,7 @@
 
 #### 1. 使用要求
 1. SDK版本要求
-   * 播放SDK: v2.0.3 及以上版本
-   * 融合SDK: v2.4.2 及以上版本
+   * 播放SDK: v2.0.5 及以上版本
 
 2. Android系统版本: Android 4.3 (API Level 18)及以上
 3. 仅在``软解``时生效
@@ -15,13 +14,12 @@
 
 ```java
 /**
- * 视频编码配置与输出路径不可为空，否则会抛出异常，音频编码配置为空时便不会录制音频
+ * 音视频编码配置与输出路径不可为空，否则会抛出异常
  *
- * @param videoConfig 视频编码配置类
- * @param audioConfig 音频编码配置类
+ * @param config 音视频编码配置类
  * @param outputPath 输出路径
  */
-public KSYMediaRecorder(VideoRecorderConfig videoConfig, AudioRecorderConfig audioConfig, String outputPath)
+public KSYMediaRecorder(KSYMediaRecorderConfig config, String outputPath)
 
 /**
  * 初始化接口
@@ -41,9 +39,10 @@ public void start()
  */
 public void stop()
 ```
-##### 2.2 视频编码配置类
-视频编码配置类``VideoRecorderConfig``
+##### 2.2 音视频编码配置类
+视频编码配置类``KSYMediaRecorderConfig``
 
+> 音频编码的采样率和声道数与视频源有关，并没提供设置接口   
 > 视频编码的宽高及帧率与视频源相关，并没提供设置接口
 
 ```java
@@ -61,31 +60,18 @@ public void setVideoBitrate(int bitrate)
  */
 public void setKeyFrameIntervalSecond(int second)
 
-```
-
-##### 2.3 音频编码配置类
-音频编码配置类``AudioRecorderConfig``相关接口
-```java
-/**
- * 设置音频编码采样率, 默认值为 44100
- *
- * @param bitrate 音频编码采样率, 单位: Hz
- */
-public void setAudioSampleRate(int sampleRate)
-
-/**
- * 设置音频编码声道数, 默认值为 1
- *
- * @param channelCount 音频编码声道数
- */
-public void setAudioChannelCount(int channelCount)
-
 /**
  * 设置音频编码码率, 默认值为 64kbps
  *
  * @param bitrate 音频码率, 单位: bit
  */
 public void setAudioBitrate(int bitrate)
+
+/**
+ * 设置是否录制音频, 默认值为 TRUE
+ * @param state true表示录制音频, 反之则否
+ */
+public void setAudioRecordState(boolean state)
 ```
 #### 3. 使用示例
 ##### 3.1 使用KSYMediaPlayer
@@ -93,21 +79,17 @@ public void setAudioBitrate(int bitrate)
 KSYMediaPlayer mKsyMediaPlayer;
 KSYMediaRecorder mMediaRecorder;
 String outputPath = "/mnt/sdcard/output.mp4";
-VideoRecorderConfig videoConfig = new VideoRecorderConfig();
-AudioRecorderConfig audioConfig = new AudioRecorderConfig();
+KSYMediaRecorderConfig mediaConfig = new KSYMediaRecorderConfig();
 
 mKsyMediaPlayer.setDataSource("http://xxx.xx.com/test.mp4");
 mKsyMediaPlayer.prepareAsync();
 
 // ...
-videoConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
-videoConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
+mediaConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
+mediaConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
+mediaConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
 
-audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
-audioConfig.setAudioChannelCount(1); // 声道数设置为 1
-audioConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
-
-mMediaRecorder = new KSYMediaRecorder(videoConfig, audioConfig, outputPath);
+mMediaRecorder = new KSYMediaRecorder(mediaConfig, outputPath);
 mMediaRecorder.init(mKsyMediaPlayer); // 初始化
 mMediaRecorder.start(); // 开始录制
 // ...
@@ -119,21 +101,18 @@ mMediaRecoder.stop(); // 结束录制
 KSYTextureView mVideoView;
 KSYMediaRecorder mMediaRecorder;
 String outputPath = "/mnt/sdcard/output.mp4";
-VideoRecorderConfig videoConfig = new VideoRecorderConfig();
-AudioRecorderConfig audioConfig = new AudioRecorderConfig();
+KSYMediaRecorderConfig mediaConfig = new KSYMediaRecorderConfig();
 
 mVideoView.setDataSource("http://xxx.xx.com/test.mp4");
 mVideoView.prepareAsync();
 
 // ...
-videoConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
-videoConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
+mediaConfig.setVideoBitrate(800 * 1000); //码率设置为 800kbps
+mediaConfig.setKeyFrameIntervalSecond(3); //关键帧间隔为 3s
 
-audioConfig.setAudioSampleRate(44100); // 音频采样率设置为 44100Hz
-audioConfig.setAudioChannelCount(1); // 声道数设置为 1
-audioConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
+mediaConfig.setAudioBitrate(64*1000); // 音频编码码率设置为 64kbps
 
-mMediaRecorder = new KSYMediaRecorder(videoConfig, audioConfig, outputPath);
+mMediaRecorder = new KSYMediaRecorder(mediaConfig, outputPath);
 mMediaRecorder.init(mVideoView.getMediaPlayer()); // 初始化
 mMediaRecorder.start(); // 开始录制
 // ...
