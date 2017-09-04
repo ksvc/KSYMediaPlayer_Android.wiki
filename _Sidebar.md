@@ -56,7 +56,7 @@
 * [[网络探测|NetworkDetector]]
 * [[悬浮窗播放|FloatingVideoPlaying]]
 * [[可播放区间|KSYPlayableRanges]]
-
+* [[apk瘦身指南|APKSizeControl]]
 
 ## [[FAQ|FAQ]]
 * [[License和版本|license]]
