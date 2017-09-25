@@ -1,7 +1,12 @@
 ### 直播库支持jcenter仓库管理
    为方便版本管理与代码集成，``直播库``已发布到jcenter公共仓库
+### 支持版本
+```
+v2.0.4
+v2.0.5
+```
 ### 代码示例
-   以使用播放SDK v2.0.4为例，在build.gradle文件添加如下代码
+以使用播放SDK v2.0.4为例，在build.gradle文件添加如下代码
 ```java
 dependencies {
     ...
