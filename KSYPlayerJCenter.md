@@ -7,7 +7,7 @@ v2.0.5
 v2.0.4
 ```
 ### 代码示例
-以使用播放SDK v2.0.4为例，在build.gradle文件添加如下代码
+以使用播放SDK v2.1.0为例，在build.gradle文件添加如下代码
 ```java
 dependencies {
     ...
