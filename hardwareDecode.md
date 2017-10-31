@@ -30,7 +30,7 @@ SDK提供三种解码模式，其含义如下所示
 
 在创建好解码器之后，无论是**硬解**还是**软解**，播放器都会通过监听器**OnInfoListener**将当前使用的解码类型告知使用者   
 ```java
-硬解: MEDIA_INFO_SOFTWARE_DECODE
+硬解: MEDIA_INFO_HARDWARE_DECODE
 软解: MEDIA_INFO_SOFTWARE_DECODE
 ```
 > 该消息通知的SDK版本要求: v1.4.6 or later
