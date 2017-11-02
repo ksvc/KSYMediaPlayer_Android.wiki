@@ -40,7 +40,7 @@ private ArrayList<KSYTrackInfo> mTrackList = new ArrayList<>();
 for (KSYTrackInfo info : trackInfos) {
     switch(info.getTrackType()) {//获取流类型（视频、音频、字幕）
         case ITrackInfo.MEDIA_TRACK_TYPE_AUDIO:
-             // 获取每个音轨的 索引 以及语种(语种可能获取失败)
+             // 获取每个音轨的 索引 以及语种(如果流信息里没有语种信息，获取语种会失败)
              mTrackList.add(info);
              Log.d("KSYMediaPlayer", "Audio Track Index:"+info.getTrackIndex()+", language:"+info.getLanguage());
              break;
