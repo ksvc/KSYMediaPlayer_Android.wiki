@@ -45,6 +45,7 @@
 * [[字幕播放|KSYSubtitle]]
 * [[循环播放|LoopPlay]]
 * [[倍速播放|PlaySpeed]]
+* [[音轨切换|selectTrack]]
 * [[视频反交错|VodSurppotDeinterlace]]
 * [[精准Seek|AccurateSeek]]
 * [[缓存内Seek|SeekInCache]]
