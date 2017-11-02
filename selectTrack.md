@@ -48,7 +48,9 @@ for (KSYTrackInfo info : trackInfos) {
 }
 
 //切换音轨
+ArrayAdapter<KSYTrackInfo> adapter = new ArrayAdapter<KSYTrackInfo>(this, android.R.layout.simple_list_item_1, mTrackList);
 ListView mStreamInfoList = (ListView) view.findViewById(...);
+mStreamInfoList.setAdapter(adapter);
 mStreamInfoList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
    @Override
    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
