@@ -31,8 +31,6 @@ public void deselectTrack(int trackIndex)
 ```
 
 #### 示例代码
-切换音轨之前，必须要先关掉原来的音轨，再打开指定的音轨
-1. 获取所有音轨
 ```java
 KSYTextureView mKsyTextureView;
 // 获取当前多媒体文件的音视频轨道信息
@@ -43,7 +41,7 @@ int currentAudioIndex = mKsyTextureView.getSelectedTrack(ITrackInfo.MEDIA_TRACK_
 for (KSYTrackInfo info : trackInfos) {
     switch(info.getTrackType()) {//获取流类型（视频、音频、字幕）
         case ITrackInfo.MEDIA_TRACK_TYPE_AUDIO:
-             // 获取每个音轨的索引以及语种
+             // 获取每个音轨的 索引 以及语种
              Log.d("KSYMediaPlayer", "Audio Track Index:"+info.getTrackIndex()+", language:"+info.getLanguage());
              break;
     }
