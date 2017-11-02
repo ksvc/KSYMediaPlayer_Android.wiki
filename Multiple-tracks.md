@@ -5,7 +5,8 @@
 播放SDK：v2.0.1及以上
 
 ### 相关接口
-1.获取音轨信息
+1. 获取音轨信息
+
 打开带有音轨的文件时，可以获取到当前视频文件内的所有音轨信息
 ```java
 /** 
@@ -30,7 +31,7 @@ public void deselectTrack(int trackIndex)
 ```
 
 #### 示例代码
-必须要先关掉原来的音轨，再打开指定的音轨
+切换音轨之前，必须要先关掉原来的音轨，再打开指定的音轨
 1. 获取所有音轨
 ```java
 KSYTextureView mKsyTextureView;
