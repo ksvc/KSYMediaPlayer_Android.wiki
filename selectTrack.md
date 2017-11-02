@@ -35,24 +35,30 @@ public void deselectTrack(int trackIndex)
 KSYTextureView mKsyTextureView;
 // 获取当前多媒体文件的音视频轨道信息
 KSYTrackInfo[] trackInfos = mKsyTextureView.getTrackInfo();
-// 获取当前正在播放的音频轨道索引
-int currentAudioIndex = mKsyTextureView.getSelectedTrack(ITrackInfo.MEDIA_TRACK_TYPE_AUDIO);
 
+private ArrayList<KSYTrackInfo> mTrackList = new ArrayList<>();
 for (KSYTrackInfo info : trackInfos) {
     switch(info.getTrackType()) {//获取流类型（视频、音频、字幕）
         case ITrackInfo.MEDIA_TRACK_TYPE_AUDIO:
-             // 获取每个音轨的 索引 以及语种
+             // 获取每个音轨的 索引 以及语种(语种可能获取失败)
+             mTrackList.add(info);
              Log.d("KSYMediaPlayer", "Audio Track Index:"+info.getTrackIndex()+", language:"+info.getLanguage());
              break;
     }
 }
 
-public void switchAudioTrack(int audioIndex) {
-    if (audioIndex < 0 || audioIndex == currentAudioIndex)
-        return;
-
-    mKsyTextureView.deselectTrack(currentAudioIndex);
-    mKsyTextureView.selectTrack(audioIndex);
-    currentAudioIndex = audioIndex;
-}
+//切换音轨
+ListView mStreamInfoList = (ListView) view.findViewById(...);
+mStreamInfoList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+   @Override
+   public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+      ITrackInfo info = mTrackList.get(position);
+      if (mKsyTextureView == null)
+         return;
+      int index = mKsyTextureView.getSelectedTrack(ITrackInfo.MEDIA_TRACK_TYPE_AUDIO);// 获取当前正在播放的音频轨道索引
+      if (info.getTrackType() == ITrackInfo.MEDIA_TRACK_TYPE_AUDIO && index != info.getTrackIndex()){
+         mKsyTextureView.selectTrack(info.getTrackIndex());
+      }
+   }
+});
 ```
