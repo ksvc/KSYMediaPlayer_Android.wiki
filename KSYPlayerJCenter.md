@@ -2,6 +2,7 @@
    为方便版本管理与代码集成，``直播库``已发布到jcenter公共仓库
 ### 支持版本
 ```
+v2.1.1
 v2.1.0
 v2.0.5
 v2.0.4
@@ -11,9 +12,9 @@ v2.0.4
 ```java
 dependencies {
     ...
-    compile 'com.ksyun.media:libksyplayer-java:2.1.0'
-    compile 'com.ksyun.media:libksyplayer-armv7a:2.1.0'
-    compile 'com.ksyun.media:libksyplayer-arm64:2.1.0'
+    compile 'com.ksyun.media:libksyplayer-java:2.1.1'
+    compile 'com.ksyun.media:libksyplayer-armv7a:2.1.1'
+    compile 'com.ksyun.media:libksyplayer-arm64:2.1.1'
     ...
 }
 ```
