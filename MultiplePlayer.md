@@ -183,7 +183,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
 
         mSlaveVideoView = (KSYTextureView) findViewById(R.id.player_slave);
         mSlaveVideoView.shouldAutoPlay(false);
-        mSlaveVideoView.addMasterClock(mMasterVideoView);
+        mSlaveVideoView.getMediaPlayer().addMasterClock(mMasterVideoView.getMediaPlayer());
         mSlaveVideoView.setOnPreparedListener(new IMediaPlayer.OnPreparedListener() {
             @Override
             public void onPrepared(IMediaPlayer mp) {
