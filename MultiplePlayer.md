@@ -62,7 +62,8 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
  private void initPlayers() {
         mMasterPlayer = new KSYMediaPlayer.Builder(this).build();
         mSlavePlayer = new KSYMediaPlayer.Builder(this).build();
-
+        
+        mMasterPlayer.shouldAutoPlay(false);
         mMasterPlayer.setOnPreparedListener(new IMediaPlayer.OnPreparedListener() {
             @Override
             public void onPrepared(IMediaPlayer mp) {
@@ -71,7 +72,6 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
             }
         });
         try {
-            mMasterPlayer.shouldAutoPlay(false);
             mMasterPlayer.setDataSource(mDataSource);
             mMasterPlayer.prepareAsync();
         } catch (IOException e) {
@@ -165,7 +165,8 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_multiple_player);
 
-        mMasterVideoView = (SurfaceView) findViewById(R.id.player_master);
+        mMasterVideoView = (KSYTextureView) findViewById(R.id.player_master);
+        mMasterVideoView.shouldAutoPlay(false);
         mMasterVideoView.setOnPreparedListener(new IMediaPlayer.OnPreparedListener() {
             @Override
             public void onPrepared(IMediaPlayer mp) {
@@ -180,7 +181,7 @@ protected void onCreate(@Nullable Bundle savedInstanceState) {
         }
         mMasterVideoView.prepareAsync();
 
-        mSlaveVideoView = (SurfaceView) findViewById(R.id.player_slave);
+        mSlaveVideoView = (KSYTextureView) findViewById(R.id.player_slave);
         mSlaveVideoView.shouldAutoPlay(false);
         mSlaveVideoView.addMasterClock(mMasterVideoView);
         mSlaveVideoView.setOnPreparedListener(new IMediaPlayer.OnPreparedListener() {
