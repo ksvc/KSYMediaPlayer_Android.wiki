@@ -17,7 +17,7 @@ public interface IMediaPlayer {
 }
 ```
 
-### 使用示例如下
+### 使用示例
 ```
    mVideoView.setOnMessageListener(new IMediaPlayer.OnMessageListener() {
             @Override
