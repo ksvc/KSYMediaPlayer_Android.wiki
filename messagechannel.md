@@ -4,10 +4,14 @@
 
 ### 接口说明
 ```
+／*
 //设置监听回调
+*／
 public void setOnMessageListener(IMediaPlayer.OnMessageListener listener);
 
+／*
 //回调接口
+*／
 public interface IMediaPlayer {
        ...
        interface OnMessageListener {
