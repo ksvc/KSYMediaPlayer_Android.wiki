@@ -7,7 +7,7 @@
 //设置监听回调
 public void setOnMessageListener(IMediaPlayer.OnMessageListener listener);
 
-//回调接口的定义
+//回调接口
 public interface IMediaPlayer {
        ...
        interface OnMessageListener {
