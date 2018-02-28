@@ -56,20 +56,3 @@ public long getCurrentPosition()
  */
 public long getDuration()
 ```
-
-### 获取可播放时长
-播放点播视频时，本功能可用，且需设置IMediaPlayer.OnBufferingUpdateListener
-```java
-private SeekBar mPlayerSeekbar;
-
-mPlayerSeekbar.setMax((int)ksyMediaPlayer.getDuration());
-mPlayerSeekbar.setProgress((int)ksyMediaPlayer.getCurrentPosition());
-private IMediaPlayer.OnBufferingUpdateListener mOnBufferingUpdateListener = new IMediaPlayer.OnBufferingUpdateListener() {
-    @Override
-    public void onBufferingUpdate(IMediaPlayer mp, int percent) {
-        long duration = ksyMediaPlayer.getDuration();
-        long progress = duration * percent/100;
-        mPlayerSeekbar.setSecondaryProgress((int)progress);
-    }
-};
-```
